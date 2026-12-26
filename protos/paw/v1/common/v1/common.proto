@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+enum PolicyDecision {
+  POLICY_DECISION_UNSPECIFIED = 0;
+  POLICY_DECISION_ALLOW = 1;
+  POLICY_DECISION_DENY = 2;
+  POLICY_DECISION_CONSENSUS_NEEDED = 3;
+}
+
+enum CredentialType {
+  CREDENTIAL_TYPE_UNSPECIFIED = 0;
+  CREDENTIAL_TYPE_PASSKEY = 1;
+  CREDENTIAL_TYPE_API_KEY = 2;
+}
+
+enum PolicyEffect {
+  POLICY_EFFECT_UNSPECIFIED = 0;
+  POLICY_EFFECT_ALLOW = 1;
+  POLICY_EFFECT_DENY = 2;
+}
+
+enum SeedEncryptionAlgoType {
+  SEED_ENCRYPTION_ALGO_TYPE_UNSPECIFIED = 0;
+  SEED_ENCRYPTION_ALGO_TYPE_XCHACHA20_POLY1305 = 1;
+}
+
+enum UserRole {
+  USER_ROLE_UNSPECIFIED = 0;
+  USER_ROLE_ADMIN = 1;
+  USER_ROLE_MEMBER = 2;
+}
+
+message Tower {
+  message User {
+    string id = 1;
+    string tower_id = 2;
+    string email = 3;
+    UserRole role = 4;
+  }
+  message Credential {
+    string id = 1;
+    string tower_id = 2;
+    string user_id = 3;
+    CredentialType type = 4;
+    bytes value = 5;
+  }
+  message Wallet {
+    string id = 1;
+    string tower_id = 2;
+    bytes envelope = 3;
+  }
+  message Policy {
+    string id = 1;
+    string tower_id = 2;
+    string condition = 3;
+    string consensus = 4;
+    PolicyEffect effect = 5;
+  }
+
+  string id = 1;
+  string name = 2;
+  uint64 version = 3;
+  uint32 admin_quorum = 4;
+  repeated User users = 6;
+  repeated Credential credentials = 7;
+  repeated Wallet wallets = 8;
+  repeated Policy policies = 9;
+  optional bytes previous_digest = 10;
+}

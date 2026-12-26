@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package paw.v1;
+
+import "buf/validate/validate.proto";
+import "paw/v1/common/v1/proof.proto";
+import "paw/v1/common/v1/result.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1;pawv1";
+
+service NotaryService {
+  rpc CreateTower(CreateTowerRequest) returns (CreateTowerResponse);
+  rpc UpdateTower(UpdateTowerRequest) returns (UpdateTowerResponse);
+  rpc RefreshTower(RefreshTowerRequest) returns (RefreshTowerResponse);
+}
+
+message CreateTowerRequest {
+  common.v1.SignedPayload verdict = 2 [(buf.validate.field).required = true];
+}
+
+message CreateTowerResponse {
+  common.v1.NotarizedTower tower = 1;
+  common.v1.Result result = 2;
+}
+
+message UpdateTowerRequest {
+  common.v1.NotarizedTower tower = 1 [(buf.validate.field).required = true];
+  common.v1.SignedPayload verdict = 2 [(buf.validate.field).required = true];
+}
+
+message UpdateTowerResponse {
+  common.v1.NotarizedTower tower = 1;
+  common.v1.Result result = 2;
+}
+
+message RefreshTowerRequest {
+  common.v1.NotarizedTower tower = 1 [(buf.validate.field).required = true];
+}
+
+message RefreshTowerResponse {
+  common.v1.SignedPayload tower = 1;
+}

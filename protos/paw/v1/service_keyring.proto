@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package paw.v1;
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1;pawv1";
+
+service KeyringService {
+  rpc DeriveAddress(DeriveAddressRequest) returns (DeriveAddressResponse);
+  rpc GenerateSeed(GenerateSeedRequest) returns (GenerateSeedResponse);
+  rpc SignTransaction(SignTransactionRequest) returns (SignTransactionResponse);
+}
+
+message DeriveAddressRequest {}
+
+message DeriveAddressResponse {}
+
+message GenerateSeedRequest {
+  
+}
+
+message GenerateSeedResponse {}
+
+message SignTransactionRequest {}
+
+message SignTransactionResponse {}

@@ -1,0 +1,101 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+import "paw/v1/common/v1/activity.proto";
+import "paw/v1/common/v1/failure.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+// Which enclave app produced a SignedPayload. It selects the pinned Quorum
+// public key that must verify it and the message the payload decodes to.
+enum ProofType {
+  PROOF_TYPE_UNSPECIFIED = 0;
+  // Payload: Ruling. Key: Policy Engine Quorum Key.
+  PROOF_TYPE_POLICY_OUTCOME = 1;
+  // Payload: Notarization. Key: Notarizer Quorum Key.
+  PROOF_TYPE_NOTARIZATION = 2;
+  // Payload: GeneratedKeyMaterial. Key: Signer Quorum Key.
+  PROOF_TYPE_KEY_GENERATION = 3;
+}
+
+// Output of an enclave app, signed with its namespace Quorum Key (ML-DSA-65).
+//
+// Verify, then parse: check signature against the quorum key pinned in the
+// verifier's binary for `type` (never trust quorum_public_key alone), then
+// proto.Unmarshal(payload). Never re-marshal the payload to verify it:
+// protobuf encoding is not canonical, and the signature covers these exact bytes.
+message SignedPayload {
+  ProofType type = 1;
+  bytes payload = 2;
+  // ML-DSA-65 public key, 1952 bytes.
+  bytes quorum_public_key = 3;
+  // ML-DSA-65 (pure, empty context) over uint32_be(type) || payload, 3309
+  // bytes. The type prefix gives domain separation, so a Notarization can
+  // never verify as a Ruling.
+  bytes signature = 4;
+}
+
+// Notarizer's attestation that an org state existed at a point in time.
+message Notarization {
+  string organization_id = 1;
+  // sha256(NotarizedOrganization.organization).
+  bytes organization_digest = 2;
+  string schema_version = 3;
+  // NSM time at signing. Verifiers reject it past the max notarization age.
+  int64 timestamp_ms = 4;
+}
+
+// Org state as stored by the (untrusted) coordinator and passed to enclaves.
+message NotarizedTower {
+  // Serialized Organization, kept as bytes because the digest covers them.
+  bytes organization = 1;
+  // PROOF_TYPE_NOTARIZATION over a Notarization.
+  SignedPayload notarization = 2;
+}
+
+message PolicyEvaluation {
+  string policy_id = 1;
+  Effect effect = 2;
+  bool condition_matched = 3;
+  bool consensus_met = 4;
+  // Evaluation error, e.g. a missing field. The policy is skipped: a skipped
+  // ALLOW does not allow and a skipped DENY does not deny.
+  string error = 5;
+}
+
+// Payload of PROOF_TYPE_POLICY_OUTCOME. The Notarizer and Signer act only on a
+// Ruling with OUTCOME_ALLOW.
+message Ruling {
+  string organization_id = 1;
+  // sha256 of the exact org state evaluated. Empty for genesis. The Notarizer
+  // applies the ruling only to this state.
+  bytes organization_digest = 2;
+  // sha256(activity_body).
+  bytes activity_fingerprint = 3;
+  // Body of the original submission. Downstream enclaves parse the intent from
+  // here, never from coordinator-supplied fields.
+  bytes activity_body = 4;
+  ActivityType activity_type = 5;
+  string initiator_user_id = 6;
+  // Distinct users with a verified approval, initiator included.
+  repeated string approver_user_ids = 7;
+  bool root_quorum_reached = 8;
+  Outcome outcome = 9;
+  repeated PolicyEvaluation policy_evaluations = 10;
+  // Set when outcome is OUTCOME_ERROR.
+  repeated ValidationFailure validation_failures = 11;
+  // NSM time.
+  int64 timestamp_ms = 12;
+}
+
+message GeneratedKeyMaterial {
+  // Must equal Ruling.activity_fingerprint. Binds the key to one activity.
+  bytes activity_fingerprint = 1;
+  // Seed encrypted to the Signer's ML-KEM-768 quorum key. Copied to
+  // Wallet.encrypted_seed.
+  bytes encrypted_seed = 2;
+  // One per CreateWalletIntent.accounts entry, in the same order. Copied to
+  // CreateWalletResult.addresses.
+  repeated string addresses = 3;
+}

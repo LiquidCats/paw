@@ -2,7 +2,7 @@
 // versions:
 // 	protoc-gen-go v1.36.11
 // 	protoc        (unknown)
-// source: paw/v1/rater.proto
+// source: paw/v1/service_rater.proto
 
 package pawv1
 
@@ -32,7 +32,7 @@ type Pair struct {
 
 func (x *Pair) Reset() {
 	*x = Pair{}
-	mi := &file_paw_v1_rater_proto_msgTypes[0]
+	mi := &file_paw_v1_service_rater_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -44,7 +44,7 @@ func (x *Pair) String() string {
 func (*Pair) ProtoMessage() {}
 
 func (x *Pair) ProtoReflect() protoreflect.Message {
-	mi := &file_paw_v1_rater_proto_msgTypes[0]
+	mi := &file_paw_v1_service_rater_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -57,7 +57,7 @@ func (x *Pair) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Pair.ProtoReflect.Descriptor instead.
 func (*Pair) Descriptor() ([]byte, []int) {
-	return file_paw_v1_rater_proto_rawDescGZIP(), []int{0}
+	return file_paw_v1_service_rater_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *Pair) GetFrom() string {
@@ -91,7 +91,7 @@ type GetRateRequest struct {
 
 func (x *GetRateRequest) Reset() {
 	*x = GetRateRequest{}
-	mi := &file_paw_v1_rater_proto_msgTypes[1]
+	mi := &file_paw_v1_service_rater_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -103,7 +103,7 @@ func (x *GetRateRequest) String() string {
 func (*GetRateRequest) ProtoMessage() {}
 
 func (x *GetRateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_paw_v1_rater_proto_msgTypes[1]
+	mi := &file_paw_v1_service_rater_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -116,7 +116,7 @@ func (x *GetRateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRateRequest.ProtoReflect.Descriptor instead.
 func (*GetRateRequest) Descriptor() ([]byte, []int) {
-	return file_paw_v1_rater_proto_rawDescGZIP(), []int{1}
+	return file_paw_v1_service_rater_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *GetRateRequest) GetSymbol() string {
@@ -143,7 +143,7 @@ type GetRateResponse struct {
 
 func (x *GetRateResponse) Reset() {
 	*x = GetRateResponse{}
-	mi := &file_paw_v1_rater_proto_msgTypes[2]
+	mi := &file_paw_v1_service_rater_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -155,7 +155,7 @@ func (x *GetRateResponse) String() string {
 func (*GetRateResponse) ProtoMessage() {}
 
 func (x *GetRateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_paw_v1_rater_proto_msgTypes[2]
+	mi := &file_paw_v1_service_rater_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -168,7 +168,7 @@ func (x *GetRateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRateResponse.ProtoReflect.Descriptor instead.
 func (*GetRateResponse) Descriptor() ([]byte, []int) {
-	return file_paw_v1_rater_proto_rawDescGZIP(), []int{2}
+	return file_paw_v1_service_rater_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *GetRateResponse) GetPair() *Pair {
@@ -185,11 +185,11 @@ func (x *GetRateResponse) GetPrice() string {
 	return ""
 }
 
-var File_paw_v1_rater_proto protoreflect.FileDescriptor
+var File_paw_v1_service_rater_proto protoreflect.FileDescriptor
 
-const file_paw_v1_rater_proto_rawDesc = "" +
+const file_paw_v1_service_rater_proto_rawDesc = "" +
 	"\n" +
-	"\x12paw/v1/rater.proto\x12\x06paw.v1\"B\n" +
+	"\x1apaw/v1/service_rater.proto\x12\x06paw.v1\"B\n" +
 	"\x04Pair\x12\x12\n" +
 	"\x04from\x18\x01 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\tR\x02to\x12\x16\n" +
@@ -205,24 +205,24 @@ const file_paw_v1_rater_proto_rawDesc = "" +
 	"\aGetRate\x12\x16.paw.v1.GetRateRequest\x1a\x17.paw.v1.GetRateResponseB,Z*github.com/LiquidCats/paw/pkg/paw/v1;pawv1b\x06proto3"
 
 var (
-	file_paw_v1_rater_proto_rawDescOnce sync.Once
-	file_paw_v1_rater_proto_rawDescData []byte
+	file_paw_v1_service_rater_proto_rawDescOnce sync.Once
+	file_paw_v1_service_rater_proto_rawDescData []byte
 )
 
-func file_paw_v1_rater_proto_rawDescGZIP() []byte {
-	file_paw_v1_rater_proto_rawDescOnce.Do(func() {
-		file_paw_v1_rater_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_paw_v1_rater_proto_rawDesc), len(file_paw_v1_rater_proto_rawDesc)))
+func file_paw_v1_service_rater_proto_rawDescGZIP() []byte {
+	file_paw_v1_service_rater_proto_rawDescOnce.Do(func() {
+		file_paw_v1_service_rater_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_paw_v1_service_rater_proto_rawDesc), len(file_paw_v1_service_rater_proto_rawDesc)))
 	})
-	return file_paw_v1_rater_proto_rawDescData
+	return file_paw_v1_service_rater_proto_rawDescData
 }
 
-var file_paw_v1_rater_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_paw_v1_rater_proto_goTypes = []any{
+var file_paw_v1_service_rater_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_paw_v1_service_rater_proto_goTypes = []any{
 	(*Pair)(nil),            // 0: paw.v1.Pair
 	(*GetRateRequest)(nil),  // 1: paw.v1.GetRateRequest
 	(*GetRateResponse)(nil), // 2: paw.v1.GetRateResponse
 }
-var file_paw_v1_rater_proto_depIdxs = []int32{
+var file_paw_v1_service_rater_proto_depIdxs = []int32{
 	0, // 0: paw.v1.GetRateResponse.pair:type_name -> paw.v1.Pair
 	1, // 1: paw.v1.RaterService.GetRate:input_type -> paw.v1.GetRateRequest
 	2, // 2: paw.v1.RaterService.GetRate:output_type -> paw.v1.GetRateResponse
@@ -233,27 +233,27 @@ var file_paw_v1_rater_proto_depIdxs = []int32{
 	0, // [0:1] is the sub-list for field type_name
 }
 
-func init() { file_paw_v1_rater_proto_init() }
-func file_paw_v1_rater_proto_init() {
-	if File_paw_v1_rater_proto != nil {
+func init() { file_paw_v1_service_rater_proto_init() }
+func file_paw_v1_service_rater_proto_init() {
+	if File_paw_v1_service_rater_proto != nil {
 		return
 	}
-	file_paw_v1_rater_proto_msgTypes[1].OneofWrappers = []any{}
+	file_paw_v1_service_rater_proto_msgTypes[1].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: unsafe.Slice(unsafe.StringData(file_paw_v1_rater_proto_rawDesc), len(file_paw_v1_rater_proto_rawDesc)),
+			RawDescriptor: unsafe.Slice(unsafe.StringData(file_paw_v1_service_rater_proto_rawDesc), len(file_paw_v1_service_rater_proto_rawDesc)),
 			NumEnums:      0,
 			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
-		GoTypes:           file_paw_v1_rater_proto_goTypes,
-		DependencyIndexes: file_paw_v1_rater_proto_depIdxs,
-		MessageInfos:      file_paw_v1_rater_proto_msgTypes,
+		GoTypes:           file_paw_v1_service_rater_proto_goTypes,
+		DependencyIndexes: file_paw_v1_service_rater_proto_depIdxs,
+		MessageInfos:      file_paw_v1_service_rater_proto_msgTypes,
 	}.Build()
-	File_paw_v1_rater_proto = out.File
-	file_paw_v1_rater_proto_goTypes = nil
-	file_paw_v1_rater_proto_depIdxs = nil
+	File_paw_v1_service_rater_proto = out.File
+	file_paw_v1_service_rater_proto_goTypes = nil
+	file_paw_v1_service_rater_proto_depIdxs = nil
 }

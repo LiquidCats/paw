@@ -1,0 +1,473 @@
+swagger: "2.0"
+info:
+  title: paw/v1/common/v1/notarization.proto
+  version: version not set
+tags:
+  - name: KeyringService
+  - name: NotaryService
+  - name: PolicerService
+  - name: RaterService
+  - name: TowerService
+consumes:
+  - application/json
+produces:
+  - application/json
+paths:
+  /v1/activities/approve_activity:
+    post:
+      operationId: TowerService_ApproveActivity
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1ApproveActivityRequest'
+      tags:
+        - TowerService
+  /v1/activities/create_policy:
+    post:
+      operationId: TowerService_CreatePolicy
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1CreatePolicyRequest'
+      tags:
+        - TowerService
+  /v1/activities/create_tower:
+    post:
+      operationId: TowerService_CreateTower
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1CommonV1CreateTowerRequest'
+      tags:
+        - TowerService
+  /v1/activities/delete_policy:
+    post:
+      operationId: TowerService_DeletePolicy
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1DeletePolicyRequest'
+      tags:
+        - TowerService
+  /v1/activities/reject_activity:
+    post:
+      operationId: TowerService_RejectActivity
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1RejectActivityRequest'
+      tags:
+        - TowerService
+  /v1/activities/update_admin_quorum:
+    post:
+      operationId: TowerService_UpdateAdminQuorum
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1UpdateAdminQuorumRequest'
+      tags:
+        - TowerService
+  /v1/activities/update_policy:
+    post:
+      operationId: TowerService_UpdatePolicy
+      responses:
+        "200":
+          description: A successful response.
+          schema:
+            $ref: '#/definitions/v1ActivityResponse'
+        default:
+          description: An unexpected error response.
+          schema:
+            $ref: '#/definitions/rpcStatus'
+      parameters:
+        - name: body
+          in: body
+          required: true
+          schema:
+            $ref: '#/definitions/v1UpdatePolicyRequest'
+      tags:
+        - TowerService
+definitions:
+  AuthenticatorAttestation:
+    type: object
+    properties:
+      attestationObject:
+        type: string
+      clientDataJson:
+        type: string
+      credentialId:
+        type: string
+      transports:
+        type: array
+        items:
+          type: string
+  CreateTowerParamsAuthenticator:
+    type: object
+    properties:
+      attestation:
+        $ref: '#/definitions/AuthenticatorAttestation'
+      authenticatorName:
+        type: string
+      challenge:
+        type: string
+  pawV1Vote:
+    type: object
+  protobufAny:
+    type: object
+    properties:
+      '@type':
+        type: string
+    additionalProperties: true
+  rpcStatus:
+    type: object
+    properties:
+      code:
+        type: integer
+        format: int32
+      message:
+        type: string
+      details:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/protobufAny'
+  v1ActivityFailure:
+    type: object
+    properties:
+      outcome:
+        $ref: '#/definitions/v1Outcome'
+      validationFailures:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/v1ValidationFailure'
+      message:
+        type: string
+  v1ActivityResponse:
+    type: object
+    properties:
+      id:
+        type: string
+      towerId:
+        type: string
+      status:
+        $ref: '#/definitions/v1ActivityStatus'
+      type:
+        $ref: '#/definitions/v1ActivityType'
+      parameters:
+        $ref: '#/definitions/v1Params'
+      result:
+        $ref: '#/definitions/v1Result'
+        description: Set when status is COMPLETED.
+      votes:
+        type: array
+        items:
+          type: object
+          $ref: '#/definitions/pawV1Vote'
+      fingerprint:
+        type: string
+        description: 'hex(sha256(body)): idempotency key and APPROVE/REJECT target.'
+      failure:
+        $ref: '#/definitions/v1ActivityFailure'
+        description: Set when status is FAILED.
+      createdAtMs:
+        type: string
+        format: int64
+      updatedAtMs:
+        type: string
+        format: int64
+  v1ActivityStatus:
+    type: string
+    enum:
+      - ACTIVITY_STATUS_UNSPECIFIED
+      - ACTIVITY_STATUS_CREATED
+      - ACTIVITY_STATUS_PENDING
+      - ACTIVITY_STATUS_CONSENSUS_NEEDED
+      - ACTIVITY_STATUS_COMPLETED
+      - ACTIVITY_STATUS_FAILED
+      - ACTIVITY_STATUS_REJECTED
+      - ACTIVITY_STATUS_DENIED
+    default: ACTIVITY_STATUS_UNSPECIFIED
+    description: |-
+      - ACTIVITY_STATUS_REJECTED: rejected by quorum or consensus
+       - ACTIVITY_STATUS_DENIED: denied by policy
+  v1ActivityType:
+    type: string
+    enum:
+      - ACTIVITY_TYPE_UNSPECIFIED
+      - ACTIVITY_TYPE_CREATE_TOWER
+      - ACTIVITY_TYPE_UPDATE_ADMIN_QUORUM
+    default: ACTIVITY_TYPE_UNSPECIFIED
+  v1ApproveActivityParams:
+    type: object
+    properties:
+      fingerprint:
+        type: string
+  v1ApproveActivityRequest:
+    type: object
+  v1CommonV1CreateTowerRequest:
+    type: object
+    properties:
+      type:
+        $ref: '#/definitions/v1ActivityType'
+      towerId:
+        type: string
+      issuedAtMs:
+        type: string
+        format: int64
+      params:
+        $ref: '#/definitions/v1CreateTowerParams'
+  v1CreatePolicyParams:
+    type: object
+    properties:
+      towerId:
+        type: string
+      condition:
+        type: string
+      consensus:
+        type: string
+      effect:
+        $ref: '#/definitions/v1PolicyEffect'
+  v1CreatePolicyRequest:
+    type: object
+  v1CreateTowerParams:
+    type: object
+    properties:
+      towerName:
+        type: string
+      rootEmail:
+        type: string
+      rootAuthenticator:
+        $ref: '#/definitions/CreateTowerParamsAuthenticator'
+  v1CreateTowerResult:
+    type: object
+    properties:
+      towerId:
+        type: string
+      userId:
+        type: string
+      credentialId:
+        type: string
+      adminQuorum:
+        type: string
+  v1DeletePolicyParams:
+    type: object
+    properties:
+      policyId:
+        type: string
+  v1DeletePolicyRequest:
+    type: object
+  v1Outcome:
+    type: string
+    enum:
+      - OUTCOME_UNSPECIFIED
+      - OUTCOME_ALLOW
+      - OUTCOME_DENY_EXPLICIT
+      - OUTCOME_DENY_IMPLICIT
+      - OUTCOME_REQUIRES_CONSENSUS
+      - OUTCOME_REJECTED
+      - OUTCOME_ERROR
+    default: OUTCOME_UNSPECIFIED
+    description: |2-
+       - OUTCOME_ALLOW: Root quorum reached, or an ALLOW policy matched with its consensus met.
+       - OUTCOME_DENY_EXPLICIT: An EFFECT_DENY policy matched. Explicit deny wins over any allow.
+       - OUTCOME_DENY_IMPLICIT: No policy allowed it.
+       - OUTCOME_REQUIRES_CONSENSUS: An ALLOW policy matched but its consensus is not yet met.
+       - OUTCOME_REJECTED: An authenticated REJECT_ACTIVITY vote was cast.
+       - OUTCOME_ERROR: Validation failed; see Ruling.validation_failures.
+  v1Params:
+    type: object
+    properties:
+      createTower:
+        $ref: '#/definitions/v1CreateTowerParams'
+      updateAdminQuorum:
+        $ref: '#/definitions/v1UpdateAdminQuorumParams'
+      approveActivity:
+        $ref: '#/definitions/v1ApproveActivityParams'
+      rejectActivity:
+        $ref: '#/definitions/v1RejectActivityParams'
+      createPolicy:
+        $ref: '#/definitions/v1CreatePolicyParams'
+      updatePolicy:
+        $ref: '#/definitions/v1UpdatePolicyParams'
+      deletePolicy:
+        $ref: '#/definitions/v1DeletePolicyParams'
+  v1PolicyEffect:
+    type: string
+    enum:
+      - POLICY_EFFECT_UNSPECIFIED
+      - POLICY_EFFECT_ALLOW
+      - POLICY_EFFECT_DENY
+    default: POLICY_EFFECT_UNSPECIFIED
+  v1RejectActivityParams:
+    type: object
+    properties:
+      fingerprint:
+        type: string
+  v1RejectActivityRequest:
+    type: object
+  v1Result:
+    type: object
+    properties:
+      createTower:
+        $ref: '#/definitions/v1CreateTowerResult'
+  v1UpdateAdminQuorumParams:
+    type: object
+    properties:
+      adminQuorum:
+        type: integer
+        format: int64
+  v1UpdateAdminQuorumRequest:
+    type: object
+    properties:
+      type:
+        $ref: '#/definitions/v1ActivityType'
+      towerId:
+        type: string
+      issuedAtMs:
+        type: string
+        format: int64
+      params:
+        $ref: '#/definitions/v1UpdateAdminQuorumParams'
+  v1UpdatePolicyParams:
+    type: object
+    properties:
+      policyId:
+        type: string
+      towerId:
+        type: string
+      condition:
+        type: string
+      consensus:
+        type: string
+      effect:
+        $ref: '#/definitions/v1PolicyEffect'
+  v1UpdatePolicyRequest:
+    type: object
+  v1ValidationCode:
+    type: string
+    enum:
+      - VALIDATION_CODE_UNSPECIFIED
+      - VALIDATION_CODE_MALFORMED_REQUEST
+      - VALIDATION_CODE_ORGANIZATION_MISMATCH
+      - VALIDATION_CODE_TIMESTAMP_EXPIRED
+      - VALIDATION_CODE_TIMESTAMP_IN_FUTURE
+      - VALIDATION_CODE_APPROVAL_WINDOW_EXPIRED
+      - VALIDATION_CODE_STAMP_INVALID_SIGNATURE
+      - VALIDATION_CODE_UNKNOWN_CREDENTIAL
+      - VALIDATION_CODE_CREDENTIAL_EXPIRED
+      - VALIDATION_CODE_VOTE_FINGERPRINT_MISMATCH
+      - VALIDATION_CODE_PROOF_INVALID_SIGNATURE
+      - VALIDATION_CODE_NOTARIZATION_STALE
+      - VALIDATION_CODE_ORGANIZATION_DIGEST_MISMATCH
+      - VALIDATION_CODE_RULING_NOT_ALLOWED
+      - VALIDATION_CODE_RULING_STALE
+      - VALIDATION_CODE_PROOF_NOT_BOUND
+      - VALIDATION_CODE_INVALID_POLICY_EXPRESSION
+      - VALIDATION_CODE_RESOURCE_NOT_FOUND
+      - VALIDATION_CODE_INVARIANT_VIOLATION
+    default: VALIDATION_CODE_UNSPECIFIED
+    description: |-
+      Activity validation failures. Who checks what:
+        Coordinator (untrusted, fast fail only): protovalidate rules, idempotency.
+        Policy Engine: everything about the request, its stamps and votes, and the
+          org notarization. Failures end up in Ruling.validation_failures.
+        Notarizer: the Ruling and Signer proofs it is given, plus org invariants.
+      Enclaves never rely on a check done by the Coordinator.
+
+       - VALIDATION_CODE_MALFORMED_REQUEST: Structure.
+      Body does not parse as the request message for its type, or violates a
+      protovalidate rule (including a type that is not the endpoint's).
+       - VALIDATION_CODE_ORGANIZATION_MISMATCH: Body organization_id differs from the notarized organization.
+       - VALIDATION_CODE_TIMESTAMP_EXPIRED: Freshness, by NSM time only (never coordinator time).
+      timestamp_ms more than 1h in the past.
+       - VALIDATION_CODE_TIMESTAMP_IN_FUTURE: timestamp_ms more than 5m in the future.
+       - VALIDATION_CODE_APPROVAL_WINDOW_EXPIRED: Initial submission or a vote is older than the 24h approval window.
+       - VALIDATION_CODE_STAMP_INVALID_SIGNATURE: Authentication.
+       - VALIDATION_CODE_UNKNOWN_CREDENTIAL: Stamp public key or credential id is not in the notarized org.
+       - VALIDATION_CODE_VOTE_FINGERPRINT_MISMATCH: APPROVE/REJECT_ACTIVITY fingerprint does not name the activity under evaluation.
+       - VALIDATION_CODE_PROOF_INVALID_SIGNATURE: Proofs from other enclaves.
+      SignedPayload not signed by the pinned quorum key for its ProofType.
+       - VALIDATION_CODE_ORGANIZATION_DIGEST_MISMATCH: Org bytes do not hash to the digest that was notarized or ruled on.
+       - VALIDATION_CODE_RULING_NOT_ALLOWED: Ruling outcome is not OUTCOME_ALLOW.
+       - VALIDATION_CODE_PROOF_NOT_BOUND: Key material was produced for a different activity.
+       - VALIDATION_CODE_INVALID_POLICY_EXPRESSION: Semantics.
+      Policy condition or consensus does not compile.
+       - VALIDATION_CODE_RESOURCE_NOT_FOUND: A referenced id (user, api key, policy, sign_with address) is not in the org.
+       - VALIDATION_CODE_INVARIANT_VIOLATION: Mutation would break an org invariant, e.g. leave the root quorum unreachable.
+  v1ValidationFailure:
+    type: object
+    properties:
+      code:
+        $ref: '#/definitions/v1ValidationCode'
+      field:
+        type: string
+        description: Field path when applicable, e.g. "parameters.create_users_intent.users[0].api_keys[1].public_key".
+      detail:
+        type: string

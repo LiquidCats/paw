@@ -50,7 +50,7 @@ generate-proto: proto-clean ## Generate protobuf code
 		"$(BUF_IMAGE)" generate
 
 proto-clean: ## Remove generated protobuf code
-	rm -rf "$(ROOT_DIR)/pkg/grpc"
+	rm -rf "$(ROOT_DIR)/pkg/paw"
 
 mocks-clean: ## Remove generated mocks
 	rm -rf "$(ROOT_DIR)/tests/mocks/*" && rm -rf "$(ROOT_DIR)/internal/modules/rater/internal/tests/mocks/*"

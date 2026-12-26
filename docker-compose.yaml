@@ -14,8 +14,71 @@ x-rater-env: &rater-env
   REDIS_HOST: redis
   REDIS_PORT: 6379
   REDIS_DB: 0
+x-gateway-env: &gateway-env
+  <<: *common-env
+  LOGGING_LEVEL: debug
+
+  GATEWAY_PORT: 8080
+  GATEWAY_TOWER_ADDR: tower:50051
+  GATEWAY_TOWER_MAX_BODY_BYTES: 1048576
+x-tower-env: &tower-env
+  <<: *common-env
+  LOGGING_LEVEL: debug
+
+  TOWER_POLICER_ADDR: policer:50051
+  TOWER_NOTARY_ADDR: notary:50051
+
+  DATABASE_HOST: postgres
+  DATABASE_PORT: 5432
+  DATABASE_USER: tower_db_user
+  DATABASE_PASSWORD: tower_db_secret
+  DATABASE_DATABASE: tower_db
+
+  REDIS_HOST: redis
+  REDIS_PORT: 6379
+  REDIS_DB: 0
 
 services:
+  gateway:
+    build:
+      dockerfile: ./build/docker/Dockerfile.dev
+      context: .
+      args:
+        MODULE_NAME: "gateway"
+    labels:
+      - dev.orbstack.https-port=50051
+    environment:
+      <<: *gateway-env
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+      - godeps:/go
+    depends_on:
+      tower:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+  tower:
+    build:
+      dockerfile: ./build/docker/Dockerfile.dev
+      context: .
+      args:
+        MODULE_NAME: "tower"
+    labels:
+      - dev.orbstack.https-port=50051
+    environment:
+      <<: *tower-env
+    volumes:
+      - .:/app
+      - godeps:/go
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
   rater:
     build:
       dockerfile: ./build/docker/Dockerfile.dev
@@ -29,8 +92,6 @@ services:
     volumes:
       - .:/app
       - godeps:/go
-    ports:
-      - "50051:50051"
     depends_on:
       postgres:
         condition: service_healthy
@@ -42,7 +103,7 @@ services:
     environment:
       POSTGRES_PASSWORD: rootsecret
       # one "database:user:password" per service, created by scripts/dev/postgres
-      SERVICE_DATABASES: "rater_db:rater_db_user:rater_db_secret"
+      SERVICE_DATABASES: "rater_db:rater_db_user:rater_db_secret tower_db:tower_db_user:tower_db_secret watcher_db:watcher_db_user:watcher_db_secret"
     volumes:
       # postgres 18+ keeps PGDATA in a versioned subdirectory of this path
       - postgres_data:/var/lib/postgresql

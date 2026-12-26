@@ -4,7 +4,7 @@ env_files = [".env"]
 
 [build]
 cmd = "go build -race -o /app/tmp/${MODULE_NAME} cmd/${MODULE_NAME}/main.go"
-bin = "/app/tmp/${MODULE_NAME}"
+entrypoint = "/app/tmp/${MODULE_NAME}"
 include_ext = ["go", "tpl", "tmpl", "html"]
 exclude_dir = ["assets", "tmp", "vendor", "node_modules", "migrations"]
 # Exclude specific regular expressions.

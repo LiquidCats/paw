@@ -46,7 +46,7 @@ services:
       args:
         MODULE_NAME: "gateway"
     labels:
-      - dev.orbstack.https-port=50051
+      - dev.orbstack.https-port=8080
     environment:
       <<: *gateway-env
     ports:

@@ -19,8 +19,8 @@ import (
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/core/app/usecase"
 	service "github.com/LiquidCats/paw/internal/modules/rater/internal/core/domain/services"
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/core/domain/values"
-	"github.com/LiquidCats/paw/internal/shares/clock"
-	"github.com/LiquidCats/paw/internal/shares/regsitry"
+	"github.com/LiquidCats/paw/pkg/clock"
+	"github.com/LiquidCats/paw/pkg/regsitry"
 )
 
 const ModuleName = "rater"

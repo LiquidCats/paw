@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+import "paw/v1/common/v1/notarization.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+enum ActivityType {
+  ACTIVITY_TYPE_UNSPECIFIED = 0;
+  ACTIVITY_TYPE_CREATE_TOWER = 1;
+  ACTIVITY_TYPE_UPDATE_ADMIN_QUORUM = 2;
+}
+
+enum ActivityStatus {
+  ACTIVITY_STATUS_UNSPECIFIED = 0;
+  ACTIVITY_STATUS_CREATED = 1;
+  ACTIVITY_STATUS_PENDING = 2;
+  ACTIVITY_STATUS_CONSENSUS_NEEDED = 3;
+  ACTIVITY_STATUS_COMPLETED = 4;
+  ACTIVITY_STATUS_FAILED = 5;
+  ACTIVITY_STATUS_REJECTED = 6; // rejected by quorum or consensus
+  ACTIVITY_STATUS_DENIED = 7; // denied by policy
+}
+
+enum VoteSelection {
+  VOTE_SELECTION_UNSPECIFIED = 0;
+  VOTE_SELECTION_APPROVED = 1;
+  VOTE_SELECTION_REJECTED = 2;
+}
+
+enum Effect {
+  EFFECT_UNSPECIFIED = 0;
+  EFFECT_ALLOW = 1;
+  EFFECT_DENY = 2;
+}
+
+enum Outcome {
+  OUTCOME_UNSPECIFIED = 0;
+  // Root quorum reached, or an ALLOW policy matched with its consensus met.
+  OUTCOME_ALLOW = 1;
+  // An EFFECT_DENY policy matched. Explicit deny wins over any allow.
+  OUTCOME_DENY_EXPLICIT = 2;
+  // No policy allowed it.
+  OUTCOME_DENY_IMPLICIT = 3;
+  // An ALLOW policy matched but its consensus is not yet met.
+  OUTCOME_REQUIRES_CONSENSUS = 4;
+  // An authenticated REJECT_ACTIVITY vote was cast.
+  OUTCOME_REJECTED = 5;
+  // Validation failed; see Ruling.validation_failures.
+  OUTCOME_ERROR = 6;
+}
+
+message Vote {
+  string id = 1;
+  string user_id = 2;
+  VoteSelection selection = 3;
+  // The stamped body that is the vote, passed as is to PolicyEngine.EvaluateActivity.votes.
+  StampedBody evidence = 4;
+  int64 created_at_ms = 5;
+}

@@ -1,0 +1,23 @@
+syntax = "proto3";
+
+package paw.v1;
+
+import "buf/validate/validate.proto";
+import "paw/v1/common/v1/notarization.proto";
+import "paw/v1/common/v1/proof.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1;pawv1";
+
+service PolicerService {
+  rpc Decide(DecideRequest) returns (DecideResponse);
+}
+
+message DecideRequest {
+  common.v1.NotarizedTower tower = 1;
+  common.v1.StampedBody activity = 2 [(buf.validate.field).required = true];
+  repeated common.v1.StampedBody votes = 3;
+}
+
+message DecideResponse {
+  common.v1.SignedPayload verdict = 1;
+}

@@ -13,7 +13,7 @@ import (
 	"github.com/LiquidCats/paw/internal/kernel/ports"
 	"github.com/LiquidCats/paw/internal/modules/rater/bootstrap"
 	"github.com/LiquidCats/paw/internal/modules/rater/migrations"
-	"github.com/LiquidCats/paw/internal/shares/logs"
+	"github.com/LiquidCats/paw/pkg/logs"
 )
 
 func main() {

@@ -1,0 +1,66 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+// Activity validation failures. Who checks what:
+//   Coordinator (untrusted, fast fail only): protovalidate rules, idempotency.
+//   Policy Engine: everything about the request, its stamps and votes, and the
+//     org notarization. Failures end up in Ruling.validation_failures.
+//   Notarizer: the Ruling and Signer proofs it is given, plus org invariants.
+// Enclaves never rely on a check done by the Coordinator.
+enum ValidationCode {
+  VALIDATION_CODE_UNSPECIFIED = 0;
+
+  // Structure.
+  // Body does not parse as the request message for its type, or violates a
+  // protovalidate rule (including a type that is not the endpoint's).
+  VALIDATION_CODE_MALFORMED_REQUEST = 1;
+  reserved 2;
+  // Body organization_id differs from the notarized organization.
+  VALIDATION_CODE_ORGANIZATION_MISMATCH = 3;
+
+  // Freshness, by NSM time only (never coordinator time).
+  // timestamp_ms more than 1h in the past.
+  VALIDATION_CODE_TIMESTAMP_EXPIRED = 4;
+  // timestamp_ms more than 5m in the future.
+  VALIDATION_CODE_TIMESTAMP_IN_FUTURE = 5;
+  // Initial submission or a vote is older than the 24h approval window.
+  VALIDATION_CODE_APPROVAL_WINDOW_EXPIRED = 6;
+
+  // Authentication.
+  VALIDATION_CODE_STAMP_INVALID_SIGNATURE = 7;
+  // Stamp public key or credential id is not in the notarized org.
+  VALIDATION_CODE_UNKNOWN_CREDENTIAL = 8;
+  VALIDATION_CODE_CREDENTIAL_EXPIRED = 9;
+  // APPROVE/REJECT_ACTIVITY fingerprint does not name the activity under evaluation.
+  VALIDATION_CODE_VOTE_FINGERPRINT_MISMATCH = 10;
+
+  // Proofs from other enclaves.
+  // SignedPayload not signed by the pinned quorum key for its ProofType.
+  VALIDATION_CODE_PROOF_INVALID_SIGNATURE = 11;
+  VALIDATION_CODE_NOTARIZATION_STALE = 12;
+  // Org bytes do not hash to the digest that was notarized or ruled on.
+  VALIDATION_CODE_ORGANIZATION_DIGEST_MISMATCH = 13;
+  // Ruling outcome is not OUTCOME_ALLOW.
+  VALIDATION_CODE_RULING_NOT_ALLOWED = 14;
+  VALIDATION_CODE_RULING_STALE = 15;
+  // Key material was produced for a different activity.
+  VALIDATION_CODE_PROOF_NOT_BOUND = 16;
+
+  // Semantics.
+  // Policy condition or consensus does not compile.
+  VALIDATION_CODE_INVALID_POLICY_EXPRESSION = 17;
+  // A referenced id (user, api key, policy, sign_with address) is not in the org.
+  VALIDATION_CODE_RESOURCE_NOT_FOUND = 18;
+  // Mutation would break an org invariant, e.g. leave the root quorum unreachable.
+  VALIDATION_CODE_INVARIANT_VIOLATION = 19;
+}
+
+message ValidationFailure {
+  ValidationCode code = 1;
+  // Field path when applicable, e.g. "parameters.create_users_intent.users[0].api_keys[1].public_key".
+  string field = 2;
+  string detail = 3;
+}

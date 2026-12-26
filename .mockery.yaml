@@ -36,3 +36,12 @@ packages:
     config:
       pkgname: redismocks
       dir: "tests/mocks/redismocks"
+
+  github.com/LiquidCats/paw/pkg/paw/enclave/v1:
+    interfaces:
+      PolicerServiceClient:
+      NotaryServiceClient:
+    config:
+      pkgname: mocks
+      dir: "internal/modules/tower/internal/tests/mocks"
+      include-auto-generated: true # grpc clients live in *_grpc.pb.go

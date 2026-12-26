@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package paw.v1;
+
+import "google/api/annotations.proto";
+import "paw/v1/common/v1/activity.proto";
+import "paw/v1/common/v1/failure.proto";
+import "paw/v1/common/v1/params.proto";
+import "paw/v1/common/v1/requests.proto";
+import "paw/v1/common/v1/result.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1;pawv1";
+
+service TowerService {
+  rpc CreateTower(common.v1.CreateTowerRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/create_tower"
+      body: "*"
+    };
+  }
+  rpc UpdateAdminQuorum(common.v1.UpdateAdminQuorumRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/update_admin_quorum"
+      body: "*"
+    };
+  }
+  rpc CreatePolicy(common.v1.CreatePolicyRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/create_policy"
+      body: "*"
+    };
+  }
+  rpc UpdatePolicy(common.v1.UpdatePolicyRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/update_policy"
+      body: "*"
+    };
+  }
+  rpc DeletePolicy(common.v1.DeletePolicyRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/delete_policy"
+      body: "*"
+    };
+  }
+  rpc ApproveActivity(common.v1.ApproveActivityRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/approve_activity"
+      body: "*"
+    };
+  }
+  rpc RejectActivity(common.v1.RejectActivityRequest) returns (ActivityResponse) {
+    option (google.api.http) = {
+      post: "/v1/activities/reject_activity"
+      body: "*"
+    };
+  }
+}
+message Vote {}
+
+message ActivityResponse {
+  string id = 1;
+  string tower_id = 2;
+  common.v1.ActivityStatus status = 3;
+  common.v1.ActivityType type = 4;
+  common.v1.Params parameters = 5;
+  // Set when status is COMPLETED.
+  common.v1.Result result = 6;
+  repeated Vote votes = 7;
+  // hex(sha256(body)): idempotency key and APPROVE/REJECT target.
+  string fingerprint = 8;
+  // Set when status is FAILED.
+  ActivityFailure failure = 9;
+  int64 created_at_ms = 10;
+  int64 updated_at_ms = 11;
+}
+
+message ActivityFailure {
+  common.v1.Outcome outcome = 1;
+  repeated common.v1.ValidationFailure validation_failures = 2;
+  string message = 3;
+}

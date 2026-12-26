@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+import "buf/validate/validate.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+// All authentication signatures are ML-DSA-65 (FIPS 204): pure mode, empty
+// context. Public key 1952 bytes, signature 3309 bytes.
+
+// X-Stamp header: API key signature over the exact request body bytes.
+message ApiKeyStamp {
+  bytes public_key = 1 [(buf.validate.field).bytes.len = 1952];
+  bytes signature = 2 [(buf.validate.field).bytes.len = 3309];
+}
+
+// X-Stamp-WebAuthn header: passkey assertion whose challenge is
+// hex(sha256(body)) encoded as UTF-8. The credential is COSE alg -49
+// (ML-DSA-65), enforced at registration.
+message WebAuthnStamp {
+  bytes credential_id = 1 [(buf.validate.field).bytes.min_len = 1];
+  // rpIdHash (32) + flags (1) + signCount (4) at minimum.
+  bytes authenticator_data = 2 [(buf.validate.field).bytes.min_len = 37];
+  bytes client_data_json = 3 [(buf.validate.field).bytes.min_len = 1];
+  // ML-DSA-65 over authenticator_data || sha256(client_data_json).
+  bytes signature = 4 [(buf.validate.field).bytes.len = 3309];
+}
+
+message Stamp {
+  oneof kind {
+    option (buf.validate.oneof).required = true;
+    ApiKeyStamp api_key = 1;
+    WebAuthnStamp webauthn = 2;
+  }
+}
+
+// A request body plus the stamp that signs it. The body travels as raw bytes
+// from gateway to coordinator to enclaves because the stamp covers these exact
+// bytes: parse it, never re-serialize it.
+message StampedBody {
+  bytes body = 1 [(buf.validate.field).bytes.min_len = 1];
+  Stamp stamp = 2 [(buf.validate.field).required = true];
+}

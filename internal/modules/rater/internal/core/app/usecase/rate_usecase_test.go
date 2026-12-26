@@ -16,7 +16,7 @@ import (
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/core/domain/entities"
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/core/domain/values"
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/tests/mocks"
-	"github.com/LiquidCats/paw/internal/shares/logs"
+	"github.com/LiquidCats/paw/pkg/logs"
 	kernelmocks "github.com/LiquidCats/paw/tests/mocks/kernelmocks"
 )
 

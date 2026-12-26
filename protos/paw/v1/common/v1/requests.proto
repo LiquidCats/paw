@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+import "buf/validate/validate.proto";
+import "paw/v1/common/v1/activity.proto";
+import "paw/v1/common/v1/params.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+message CreateTowerRequest {
+  ActivityType type = 1 [(buf.validate.field).enum.const = 1];
+  string tower_id = 2 [(buf.validate.field).string.len = 0];
+  int64 issued_at_ms = 3 [(buf.validate.field).int64.gt = 0];
+  CreateTowerParams params = 4 [(buf.validate.field).required = true];
+}
+
+message UpdateAdminQuorumRequest {
+  ActivityType type = 1 [(buf.validate.field).enum.const = 2];
+  string tower_id = 2 [(buf.validate.field).string.uuid = true];
+  int64 issued_at_ms = 3 [(buf.validate.field).int64.gt = 0];
+  UpdateAdminQuorumParams params = 4 [(buf.validate.field).required = true];
+}
+
+message CreatePolicyRequest {}
+
+message UpdatePolicyRequest {}
+
+message DeletePolicyRequest {}
+
+message ApproveActivityRequest {}
+
+message RejectActivityRequest {}

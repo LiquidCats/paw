@@ -1,0 +1,119 @@
+syntax = "proto3";
+
+package paw.v1.common.v1;
+
+import "buf/validate/validate.proto";
+import "paw/v1/common/v1/common.proto";
+
+option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
+
+message Params {
+  oneof kind {
+    CreateTowerParams create_tower = 1;
+    UpdateAdminQuorumParams update_admin_quorum = 2;
+
+    ApproveActivityParams approve_activity = 3;
+    RejectActivityParams reject_activity = 4;
+
+    CreatePolicyParams create_policy = 5;
+    UpdatePolicyParams update_policy = 6;
+    DeletePolicyParams delete_policy = 7;
+  }
+}
+
+message CreateTowerParams {
+  string tower_name = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 5,
+    (buf.validate.field).string.max_len = 250
+  ];
+  string root_email = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string.min_len = 5,
+    (buf.validate.field).string.max_len = 250,
+    (buf.validate.field).string.email = true
+  ];
+  message Authenticator {
+    message Attestation {
+      string attestation_object = 1;
+      string client_data_json = 2;
+      string credential_id = 3;
+      repeated string transports = 4;
+    }
+    Attestation attestation = 1;
+    string authenticator_name = 2;
+    string challenge = 3;
+  }
+  Authenticator root_authenticator = 3 [(buf.validate.field).required = true];
+}
+
+message UpdateAdminQuorumParams {
+  uint32 admin_quorum = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).uint32.gt = 0,
+    (buf.validate.field).uint32.lte = 100
+  ];
+}
+
+message CreatePolicyParams {
+  string tower_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {uuid: true}
+  ];
+  string condition = 2 [(buf.validate.field).required = true];
+  string consensus = 3 [(buf.validate.field).required = true];
+  PolicyEffect effect = 4 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum = {
+      defined_only: true
+      not_in: [0]
+    }
+  ];
+}
+
+message UpdatePolicyParams {
+  string policy_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {uuid: true}
+  ];
+  string tower_id = 2 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {uuid: true}
+  ];
+  string condition = 3 [(buf.validate.field).required = true];
+  string consensus = 4 [(buf.validate.field).required = true];
+  PolicyEffect effect = 5 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).enum = {
+      defined_only: true
+      not_in: [0]
+    }
+  ];
+}
+
+message DeletePolicyParams {
+  string policy_id = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {uuid: true}
+  ];
+}
+
+message ApproveActivityParams {
+  string fingerprint = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      prefix: "sha512:"
+      min_len: 65
+    }
+  ];
+}
+
+message RejectActivityParams {
+  string fingerprint = 1 [
+    (buf.validate.field).required = true,
+    (buf.validate.field).string = {
+      prefix: "sha512:"
+      min_len: 65
+    }
+  ];
+}

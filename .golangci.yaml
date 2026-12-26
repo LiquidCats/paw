@@ -49,7 +49,6 @@ linters:
     - nilnesserr
     - nilnil
     - noctx
-    - nonamedreturns
     - nosprintfhostport
     - perfsprint
     - predeclared

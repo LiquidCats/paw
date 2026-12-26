@@ -7,7 +7,7 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/LiquidCats/paw/internal/shares/state"
+	"github.com/LiquidCats/paw/pkg/state"
 )
 
 func TestNewMapState(t *testing.T) {

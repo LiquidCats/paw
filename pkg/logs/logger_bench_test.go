@@ -10,7 +10,7 @@ import (
 	"github.com/rs/zerolog"
 
 	"github.com/LiquidCats/paw/internal/kernel/ports"
-	"github.com/LiquidCats/paw/internal/shares/logs"
+	"github.com/LiquidCats/paw/pkg/logs"
 )
 
 // build returns the adapter as the port. noinline: otherwise the compiler

@@ -20,8 +20,8 @@ import (
 	service "github.com/LiquidCats/paw/internal/modules/rater/internal/core/domain/services"
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/core/domain/values"
 	"github.com/LiquidCats/paw/internal/modules/rater/internal/tests/mocks"
-	"github.com/LiquidCats/paw/internal/shares/logs"
-	"github.com/LiquidCats/paw/internal/shares/regsitry"
+	"github.com/LiquidCats/paw/pkg/logs"
+	"github.com/LiquidCats/paw/pkg/regsitry"
 	kernelmocks "github.com/LiquidCats/paw/tests/mocks/kernelmocks"
 )
 

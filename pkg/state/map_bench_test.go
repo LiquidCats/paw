@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/LiquidCats/paw/internal/shares/state"
+	"github.com/LiquidCats/paw/pkg/state"
 )
 
 func BenchmarkMapState_Set(b *testing.B) {

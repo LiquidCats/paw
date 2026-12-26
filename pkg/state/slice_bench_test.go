@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/LiquidCats/paw/internal/shares/state"
+	"github.com/LiquidCats/paw/pkg/state"
 )
 
 func BenchmarkPersistedState_Set(b *testing.B) {
@@ -25,9 +25,8 @@ func BenchmarkPersistedState_Get(b *testing.B) {
 		st.Set(i)
 	}
 
-	b.ResetTimer()
 	b.ReportAllocs()
-	for range b.N {
+	for b.Loop() {
 		_ = st.Get()
 	}
 }
@@ -89,9 +88,9 @@ func BenchmarkPersistedState_MixedReadWrite(b *testing.B) {
 func BenchmarkPersistedState_Set_VaryingCapacity(b *testing.B) {
 	capacities := []int{10, 100, 1000, 10000}
 
-	for _, cap := range capacities {
-		b.Run(fmt.Sprintf("capacity_%d", cap), func(b *testing.B) {
-			st := state.NewSliceState[int](cap)
+	for _, capacity := range capacities {
+		b.Run(fmt.Sprintf("capacity_%d", capacity), func(b *testing.B) {
+			st := state.NewSliceState[int](capacity)
 
 			b.ResetTimer()
 			b.ReportAllocs()

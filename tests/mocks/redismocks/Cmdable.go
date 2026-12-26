@@ -352,6 +352,65 @@ func (_c *MockCmdable_ACLGenPass_Call) RunAndReturn(run func(ctx context.Context
 	return _c
 }
 
+// ACLGetUser provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ACLGetUser(ctx context.Context, username string) *redis.ACLUserCmd {
+	ret := _mock.Called(ctx, username)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ACLGetUser")
+	}
+
+	var r0 *redis.ACLUserCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *redis.ACLUserCmd); ok {
+		r0 = returnFunc(ctx, username)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ACLUserCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ACLGetUser_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ACLGetUser'
+type MockCmdable_ACLGetUser_Call struct {
+	*mock.Call
+}
+
+// ACLGetUser is a helper method to define mock.On call
+//   - ctx context.Context
+//   - username string
+func (_e *MockCmdable_Expecter) ACLGetUser(ctx any, username any) *MockCmdable_ACLGetUser_Call {
+	return &MockCmdable_ACLGetUser_Call{Call: _e.mock.On("ACLGetUser", ctx, username)}
+}
+
+func (_c *MockCmdable_ACLGetUser_Call) Run(run func(ctx context.Context, username string)) *MockCmdable_ACLGetUser_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ACLGetUser_Call) Return(aCLUserCmd *redis.ACLUserCmd) *MockCmdable_ACLGetUser_Call {
+	_c.Call.Return(aCLUserCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ACLGetUser_Call) RunAndReturn(run func(ctx context.Context, username string) *redis.ACLUserCmd) *MockCmdable_ACLGetUser_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ACLList provides a mock function for the type MockCmdable
 func (_mock *MockCmdable) ACLList(ctx context.Context) *redis.StringSliceCmd {
 	ret := _mock.Called(ctx)
@@ -4483,6 +4542,166 @@ func (_c *MockCmdable_BZMPop_Call) RunAndReturn(run func(ctx context.Context, ti
 	return _c
 }
 
+// BZMove provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BZMove(ctx context.Context, source string, destination string, end string, timeout time.Duration) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end, timeout)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BZMove")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, time.Duration) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end, timeout)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BZMove_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BZMove'
+type MockCmdable_BZMove_Call struct {
+	*mock.Call
+}
+
+// BZMove is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+//   - timeout time.Duration
+func (_e *MockCmdable_Expecter) BZMove(ctx any, source any, destination any, end any, timeout any) *MockCmdable_BZMove_Call {
+	return &MockCmdable_BZMove_Call{Call: _e.mock.On("BZMove", ctx, source, destination, end, timeout)}
+}
+
+func (_c *MockCmdable_BZMove_Call) Run(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration)) *MockCmdable_BZMove_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 time.Duration
+		if args[4] != nil {
+			arg4 = args[4].(time.Duration)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BZMove_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_BZMove_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BZMove_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration) *redis.ZSliceCmd) *MockCmdable_BZMove_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BZMoveCount provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BZMoveCount(ctx context.Context, source string, destination string, end string, timeout time.Duration, count int64) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end, timeout, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BZMoveCount")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, time.Duration, int64) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end, timeout, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BZMoveCount_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BZMoveCount'
+type MockCmdable_BZMoveCount_Call struct {
+	*mock.Call
+}
+
+// BZMoveCount is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+//   - timeout time.Duration
+//   - count int64
+func (_e *MockCmdable_Expecter) BZMoveCount(ctx any, source any, destination any, end any, timeout any, count any) *MockCmdable_BZMoveCount_Call {
+	return &MockCmdable_BZMoveCount_Call{Call: _e.mock.On("BZMoveCount", ctx, source, destination, end, timeout, count)}
+}
+
+func (_c *MockCmdable_BZMoveCount_Call) Run(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration, count int64)) *MockCmdable_BZMoveCount_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 time.Duration
+		if args[4] != nil {
+			arg4 = args[4].(time.Duration)
+		}
+		var arg5 int64
+		if args[5] != nil {
+			arg5 = args[5].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BZMoveCount_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_BZMoveCount_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BZMoveCount_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration, count int64) *redis.ZSliceCmd) *MockCmdable_BZMoveCount_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // BZPopMax provides a mock function for the type MockCmdable
 func (_mock *MockCmdable) BZPopMax(ctx context.Context, timeout time.Duration, keys ...string) *redis.ZWithKeyCmd {
 	var tmpRet mock.Arguments
@@ -5696,6 +5915,414 @@ func (_c *MockCmdable_BitPosSpan_Call) RunAndReturn(run func(ctx context.Context
 	return _c
 }
 
+// BitRangeIntArray provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BitRangeIntArray(ctx context.Context, key string, start int64, end int64) *redis.IntSliceCmd {
+	ret := _mock.Called(ctx, key, start, end)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BitRangeIntArray")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, int64) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, start, end)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BitRangeIntArray_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BitRangeIntArray'
+type MockCmdable_BitRangeIntArray_Call struct {
+	*mock.Call
+}
+
+// BitRangeIntArray is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - start int64
+//   - end int64
+func (_e *MockCmdable_Expecter) BitRangeIntArray(ctx any, key any, start any, end any) *MockCmdable_BitRangeIntArray_Call {
+	return &MockCmdable_BitRangeIntArray_Call{Call: _e.mock.On("BitRangeIntArray", ctx, key, start, end)}
+}
+
+func (_c *MockCmdable_BitRangeIntArray_Call) Run(run func(ctx context.Context, key string, start int64, end int64)) *MockCmdable_BitRangeIntArray_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BitRangeIntArray_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_BitRangeIntArray_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BitRangeIntArray_Call) RunAndReturn(run func(ctx context.Context, key string, start int64, end int64) *redis.IntSliceCmd) *MockCmdable_BitRangeIntArray_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BitRangeIntArrayWithOptions provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BitRangeIntArrayWithOptions(ctx context.Context, key string, start int64, end int64, opts *redis.BitRangeIntArrayOptions) *redis.IntSliceCmd {
+	ret := _mock.Called(ctx, key, start, end, opts)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BitRangeIntArrayWithOptions")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, int64, *redis.BitRangeIntArrayOptions) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, start, end, opts)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BitRangeIntArrayWithOptions_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BitRangeIntArrayWithOptions'
+type MockCmdable_BitRangeIntArrayWithOptions_Call struct {
+	*mock.Call
+}
+
+// BitRangeIntArrayWithOptions is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - start int64
+//   - end int64
+//   - opts *redis.BitRangeIntArrayOptions
+func (_e *MockCmdable_Expecter) BitRangeIntArrayWithOptions(ctx any, key any, start any, end any, opts any) *MockCmdable_BitRangeIntArrayWithOptions_Call {
+	return &MockCmdable_BitRangeIntArrayWithOptions_Call{Call: _e.mock.On("BitRangeIntArrayWithOptions", ctx, key, start, end, opts)}
+}
+
+func (_c *MockCmdable_BitRangeIntArrayWithOptions_Call) Run(run func(ctx context.Context, key string, start int64, end int64, opts *redis.BitRangeIntArrayOptions)) *MockCmdable_BitRangeIntArrayWithOptions_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		var arg4 *redis.BitRangeIntArrayOptions
+		if args[4] != nil {
+			arg4 = args[4].(*redis.BitRangeIntArrayOptions)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BitRangeIntArrayWithOptions_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_BitRangeIntArrayWithOptions_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BitRangeIntArrayWithOptions_Call) RunAndReturn(run func(ctx context.Context, key string, start int64, end int64, opts *redis.BitRangeIntArrayOptions) *redis.IntSliceCmd) *MockCmdable_BitRangeIntArrayWithOptions_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessClear provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BlessClear(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, flag)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessClear")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, redis.BlessFlag) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, flag)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BlessClear_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessClear'
+type MockCmdable_BlessClear_Call struct {
+	*mock.Call
+}
+
+// BlessClear is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - flag redis.BlessFlag
+func (_e *MockCmdable_Expecter) BlessClear(ctx any, key any, flag any) *MockCmdable_BlessClear_Call {
+	return &MockCmdable_BlessClear_Call{Call: _e.mock.On("BlessClear", ctx, key, flag)}
+}
+
+func (_c *MockCmdable_BlessClear_Call) Run(run func(ctx context.Context, key string, flag redis.BlessFlag)) *MockCmdable_BlessClear_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 redis.BlessFlag
+		if args[2] != nil {
+			arg2 = args[2].(redis.BlessFlag)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BlessClear_Call) Return(intCmd *redis.IntCmd) *MockCmdable_BlessClear_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BlessClear_Call) RunAndReturn(run func(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd) *MockCmdable_BlessClear_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessGet provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BlessGet(ctx context.Context, key string) *redis.StringSliceCmd {
+	ret := _mock.Called(ctx, key)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessGet")
+	}
+
+	var r0 *redis.StringSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *redis.StringSliceCmd); ok {
+		r0 = returnFunc(ctx, key)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StringSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BlessGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessGet'
+type MockCmdable_BlessGet_Call struct {
+	*mock.Call
+}
+
+// BlessGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+func (_e *MockCmdable_Expecter) BlessGet(ctx any, key any) *MockCmdable_BlessGet_Call {
+	return &MockCmdable_BlessGet_Call{Call: _e.mock.On("BlessGet", ctx, key)}
+}
+
+func (_c *MockCmdable_BlessGet_Call) Run(run func(ctx context.Context, key string)) *MockCmdable_BlessGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BlessGet_Call) Return(stringSliceCmd *redis.StringSliceCmd) *MockCmdable_BlessGet_Call {
+	_c.Call.Return(stringSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BlessGet_Call) RunAndReturn(run func(ctx context.Context, key string) *redis.StringSliceCmd) *MockCmdable_BlessGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessScan provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BlessScan(ctx context.Context, cursor uint64, flag redis.BlessFlag, count int64) *redis.ScanCmd {
+	ret := _mock.Called(ctx, cursor, flag, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessScan")
+	}
+
+	var r0 *redis.ScanCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, uint64, redis.BlessFlag, int64) *redis.ScanCmd); ok {
+		r0 = returnFunc(ctx, cursor, flag, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ScanCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BlessScan_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessScan'
+type MockCmdable_BlessScan_Call struct {
+	*mock.Call
+}
+
+// BlessScan is a helper method to define mock.On call
+//   - ctx context.Context
+//   - cursor uint64
+//   - flag redis.BlessFlag
+//   - count int64
+func (_e *MockCmdable_Expecter) BlessScan(ctx any, cursor any, flag any, count any) *MockCmdable_BlessScan_Call {
+	return &MockCmdable_BlessScan_Call{Call: _e.mock.On("BlessScan", ctx, cursor, flag, count)}
+}
+
+func (_c *MockCmdable_BlessScan_Call) Run(run func(ctx context.Context, cursor uint64, flag redis.BlessFlag, count int64)) *MockCmdable_BlessScan_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 uint64
+		if args[1] != nil {
+			arg1 = args[1].(uint64)
+		}
+		var arg2 redis.BlessFlag
+		if args[2] != nil {
+			arg2 = args[2].(redis.BlessFlag)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BlessScan_Call) Return(scanCmd *redis.ScanCmd) *MockCmdable_BlessScan_Call {
+	_c.Call.Return(scanCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BlessScan_Call) RunAndReturn(run func(ctx context.Context, cursor uint64, flag redis.BlessFlag, count int64) *redis.ScanCmd) *MockCmdable_BlessScan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessSet provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) BlessSet(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, flag)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessSet")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, redis.BlessFlag) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, flag)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_BlessSet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessSet'
+type MockCmdable_BlessSet_Call struct {
+	*mock.Call
+}
+
+// BlessSet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - flag redis.BlessFlag
+func (_e *MockCmdable_Expecter) BlessSet(ctx any, key any, flag any) *MockCmdable_BlessSet_Call {
+	return &MockCmdable_BlessSet_Call{Call: _e.mock.On("BlessSet", ctx, key, flag)}
+}
+
+func (_c *MockCmdable_BlessSet_Call) Run(run func(ctx context.Context, key string, flag redis.BlessFlag)) *MockCmdable_BlessSet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 redis.BlessFlag
+		if args[2] != nil {
+			arg2 = args[2].(redis.BlessFlag)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_BlessSet_Call) Return(intCmd *redis.IntCmd) *MockCmdable_BlessSet_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockCmdable_BlessSet_Call) RunAndReturn(run func(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd) *MockCmdable_BlessSet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CFAdd provides a mock function for the type MockCmdable
 func (_mock *MockCmdable) CFAdd(ctx context.Context, key string, element interface{}) *redis.BoolCmd {
 	ret := _mock.Called(ctx, key, element)
@@ -5822,6 +6449,65 @@ func (_c *MockCmdable_CFAddNX_Call) Return(boolCmd *redis.BoolCmd) *MockCmdable_
 }
 
 func (_c *MockCmdable_CFAddNX_Call) RunAndReturn(run func(ctx context.Context, key string, element interface{}) *redis.BoolCmd) *MockCmdable_CFAddNX_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CFCompact provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) CFCompact(ctx context.Context, key string) *redis.StatusCmd {
+	ret := _mock.Called(ctx, key)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CFCompact")
+	}
+
+	var r0 *redis.StatusCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *redis.StatusCmd); ok {
+		r0 = returnFunc(ctx, key)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StatusCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_CFCompact_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CFCompact'
+type MockCmdable_CFCompact_Call struct {
+	*mock.Call
+}
+
+// CFCompact is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+func (_e *MockCmdable_Expecter) CFCompact(ctx any, key any) *MockCmdable_CFCompact_Call {
+	return &MockCmdable_CFCompact_Call{Call: _e.mock.On("CFCompact", ctx, key)}
+}
+
+func (_c *MockCmdable_CFCompact_Call) Run(run func(ctx context.Context, key string)) *MockCmdable_CFCompact_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_CFCompact_Call) Return(statusCmd *redis.StatusCmd) *MockCmdable_CFCompact_Call {
+	_c.Call.Return(statusCmd)
+	return _c
+}
+
+func (_c *MockCmdable_CFCompact_Call) RunAndReturn(run func(ctx context.Context, key string) *redis.StatusCmd) *MockCmdable_CFCompact_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -6997,6 +7683,83 @@ func (_c *MockCmdable_CMSInitByDim_Call) RunAndReturn(run func(ctx context.Conte
 	return _c
 }
 
+// CMSInitByDimCellSize provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) CMSInitByDimCellSize(ctx context.Context, key string, width int64, depth int64, cellSize int64) *redis.StatusCmd {
+	ret := _mock.Called(ctx, key, width, depth, cellSize)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CMSInitByDimCellSize")
+	}
+
+	var r0 *redis.StatusCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, int64, int64) *redis.StatusCmd); ok {
+		r0 = returnFunc(ctx, key, width, depth, cellSize)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StatusCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_CMSInitByDimCellSize_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CMSInitByDimCellSize'
+type MockCmdable_CMSInitByDimCellSize_Call struct {
+	*mock.Call
+}
+
+// CMSInitByDimCellSize is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - width int64
+//   - depth int64
+//   - cellSize int64
+func (_e *MockCmdable_Expecter) CMSInitByDimCellSize(ctx any, key any, width any, depth any, cellSize any) *MockCmdable_CMSInitByDimCellSize_Call {
+	return &MockCmdable_CMSInitByDimCellSize_Call{Call: _e.mock.On("CMSInitByDimCellSize", ctx, key, width, depth, cellSize)}
+}
+
+func (_c *MockCmdable_CMSInitByDimCellSize_Call) Run(run func(ctx context.Context, key string, width int64, depth int64, cellSize int64)) *MockCmdable_CMSInitByDimCellSize_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		var arg4 int64
+		if args[4] != nil {
+			arg4 = args[4].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_CMSInitByDimCellSize_Call) Return(statusCmd *redis.StatusCmd) *MockCmdable_CMSInitByDimCellSize_Call {
+	_c.Call.Return(statusCmd)
+	return _c
+}
+
+func (_c *MockCmdable_CMSInitByDimCellSize_Call) RunAndReturn(run func(ctx context.Context, key string, width int64, depth int64, cellSize int64) *redis.StatusCmd) *MockCmdable_CMSInitByDimCellSize_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CMSInitByProb provides a mock function for the type MockCmdable
 func (_mock *MockCmdable) CMSInitByProb(ctx context.Context, key string, errorRate float64, probability float64) *redis.StatusCmd {
 	ret := _mock.Called(ctx, key, errorRate, probability)
@@ -7064,6 +7827,83 @@ func (_c *MockCmdable_CMSInitByProb_Call) Return(statusCmd *redis.StatusCmd) *Mo
 }
 
 func (_c *MockCmdable_CMSInitByProb_Call) RunAndReturn(run func(ctx context.Context, key string, errorRate float64, probability float64) *redis.StatusCmd) *MockCmdable_CMSInitByProb_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CMSInitByProbCellSize provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) CMSInitByProbCellSize(ctx context.Context, key string, errorRate float64, probability float64, cellSize int64) *redis.StatusCmd {
+	ret := _mock.Called(ctx, key, errorRate, probability, cellSize)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CMSInitByProbCellSize")
+	}
+
+	var r0 *redis.StatusCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64, float64, int64) *redis.StatusCmd); ok {
+		r0 = returnFunc(ctx, key, errorRate, probability, cellSize)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StatusCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_CMSInitByProbCellSize_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CMSInitByProbCellSize'
+type MockCmdable_CMSInitByProbCellSize_Call struct {
+	*mock.Call
+}
+
+// CMSInitByProbCellSize is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - errorRate float64
+//   - probability float64
+//   - cellSize int64
+func (_e *MockCmdable_Expecter) CMSInitByProbCellSize(ctx any, key any, errorRate any, probability any, cellSize any) *MockCmdable_CMSInitByProbCellSize_Call {
+	return &MockCmdable_CMSInitByProbCellSize_Call{Call: _e.mock.On("CMSInitByProbCellSize", ctx, key, errorRate, probability, cellSize)}
+}
+
+func (_c *MockCmdable_CMSInitByProbCellSize_Call) Run(run func(ctx context.Context, key string, errorRate float64, probability float64, cellSize int64)) *MockCmdable_CMSInitByProbCellSize_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 float64
+		if args[2] != nil {
+			arg2 = args[2].(float64)
+		}
+		var arg3 float64
+		if args[3] != nil {
+			arg3 = args[3].(float64)
+		}
+		var arg4 int64
+		if args[4] != nil {
+			arg4 = args[4].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_CMSInitByProbCellSize_Call) Return(statusCmd *redis.StatusCmd) *MockCmdable_CMSInitByProbCellSize_Call {
+	_c.Call.Return(statusCmd)
+	return _c
+}
+
+func (_c *MockCmdable_CMSInitByProbCellSize_Call) RunAndReturn(run func(ctx context.Context, key string, errorRate float64, probability float64, cellSize int64) *redis.StatusCmd) *MockCmdable_CMSInitByProbCellSize_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -9368,6 +10208,130 @@ func (_c *MockCmdable_ClusterSlaves_Call) Return(stringSliceCmd *redis.StringSli
 }
 
 func (_c *MockCmdable_ClusterSlaves_Call) RunAndReturn(run func(ctx context.Context, nodeID string) *redis.StringSliceCmd) *MockCmdable_ClusterSlaves_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClusterSlotStats provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ClusterSlotStats(ctx context.Context, startSlot int, endSlot int) *redis.ClusterSlotStatsCmd {
+	ret := _mock.Called(ctx, startSlot, endSlot)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClusterSlotStats")
+	}
+
+	var r0 *redis.ClusterSlotStatsCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) *redis.ClusterSlotStatsCmd); ok {
+		r0 = returnFunc(ctx, startSlot, endSlot)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ClusterSlotStatsCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ClusterSlotStats_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClusterSlotStats'
+type MockCmdable_ClusterSlotStats_Call struct {
+	*mock.Call
+}
+
+// ClusterSlotStats is a helper method to define mock.On call
+//   - ctx context.Context
+//   - startSlot int
+//   - endSlot int
+func (_e *MockCmdable_Expecter) ClusterSlotStats(ctx any, startSlot any, endSlot any) *MockCmdable_ClusterSlotStats_Call {
+	return &MockCmdable_ClusterSlotStats_Call{Call: _e.mock.On("ClusterSlotStats", ctx, startSlot, endSlot)}
+}
+
+func (_c *MockCmdable_ClusterSlotStats_Call) Run(run func(ctx context.Context, startSlot int, endSlot int)) *MockCmdable_ClusterSlotStats_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ClusterSlotStats_Call) Return(clusterSlotStatsCmd *redis.ClusterSlotStatsCmd) *MockCmdable_ClusterSlotStats_Call {
+	_c.Call.Return(clusterSlotStatsCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ClusterSlotStats_Call) RunAndReturn(run func(ctx context.Context, startSlot int, endSlot int) *redis.ClusterSlotStatsCmd) *MockCmdable_ClusterSlotStats_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClusterSlotStatsOrderBy provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ClusterSlotStatsOrderBy(ctx context.Context, a *redis.ClusterSlotStatsOrderByArgs) *redis.ClusterSlotStatsCmd {
+	ret := _mock.Called(ctx, a)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClusterSlotStatsOrderBy")
+	}
+
+	var r0 *redis.ClusterSlotStatsCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *redis.ClusterSlotStatsOrderByArgs) *redis.ClusterSlotStatsCmd); ok {
+		r0 = returnFunc(ctx, a)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ClusterSlotStatsCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ClusterSlotStatsOrderBy_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClusterSlotStatsOrderBy'
+type MockCmdable_ClusterSlotStatsOrderBy_Call struct {
+	*mock.Call
+}
+
+// ClusterSlotStatsOrderBy is a helper method to define mock.On call
+//   - ctx context.Context
+//   - a *redis.ClusterSlotStatsOrderByArgs
+func (_e *MockCmdable_Expecter) ClusterSlotStatsOrderBy(ctx any, a any) *MockCmdable_ClusterSlotStatsOrderBy_Call {
+	return &MockCmdable_ClusterSlotStatsOrderBy_Call{Call: _e.mock.On("ClusterSlotStatsOrderBy", ctx, a)}
+}
+
+func (_c *MockCmdable_ClusterSlotStatsOrderBy_Call) Run(run func(ctx context.Context, a *redis.ClusterSlotStatsOrderByArgs)) *MockCmdable_ClusterSlotStatsOrderBy_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *redis.ClusterSlotStatsOrderByArgs
+		if args[1] != nil {
+			arg1 = args[1].(*redis.ClusterSlotStatsOrderByArgs)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ClusterSlotStatsOrderBy_Call) Return(clusterSlotStatsCmd *redis.ClusterSlotStatsCmd) *MockCmdable_ClusterSlotStatsOrderBy_Call {
+	_c.Call.Return(clusterSlotStatsCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ClusterSlotStatsOrderBy_Call) RunAndReturn(run func(ctx context.Context, a *redis.ClusterSlotStatsOrderByArgs) *redis.ClusterSlotStatsCmd) *MockCmdable_ClusterSlotStatsOrderBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -25419,6 +26383,160 @@ func (_c *MockCmdable_SAdd_Call) RunAndReturn(run func(ctx context.Context, key 
 	return _c
 }
 
+// SAddEX provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SAddEX(ctx context.Context, key string, members ...string) *redis.IntCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SAddEX")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SAddEX_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SAddEX'
+type MockCmdable_SAddEX_Call struct {
+	*mock.Call
+}
+
+// SAddEX is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockCmdable_Expecter) SAddEX(ctx any, key any, members ...any) *MockCmdable_SAddEX_Call {
+	return &MockCmdable_SAddEX_Call{Call: _e.mock.On("SAddEX",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockCmdable_SAddEX_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockCmdable_SAddEX_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SAddEX_Call) Return(intCmd *redis.IntCmd) *MockCmdable_SAddEX_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SAddEX_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntCmd) *MockCmdable_SAddEX_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SAddEXWithArgs provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SAddEXWithArgs(ctx context.Context, key string, options *redis.SAddEXOptions, members ...string) *redis.IntCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, options, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, options)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SAddEXWithArgs")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *redis.SAddEXOptions, ...string) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, options, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SAddEXWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SAddEXWithArgs'
+type MockCmdable_SAddEXWithArgs_Call struct {
+	*mock.Call
+}
+
+// SAddEXWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - options *redis.SAddEXOptions
+//   - members ...string
+func (_e *MockCmdable_Expecter) SAddEXWithArgs(ctx any, key any, options any, members ...any) *MockCmdable_SAddEXWithArgs_Call {
+	return &MockCmdable_SAddEXWithArgs_Call{Call: _e.mock.On("SAddEXWithArgs",
+		append([]any{ctx, key, options}, members...)...)}
+}
+
+func (_c *MockCmdable_SAddEXWithArgs_Call) Run(run func(ctx context.Context, key string, options *redis.SAddEXOptions, members ...string)) *MockCmdable_SAddEXWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *redis.SAddEXOptions
+		if args[2] != nil {
+			arg2 = args[2].(*redis.SAddEXOptions)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SAddEXWithArgs_Call) Return(intCmd *redis.IntCmd) *MockCmdable_SAddEXWithArgs_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SAddEXWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, options *redis.SAddEXOptions, members ...string) *redis.IntCmd) *MockCmdable_SAddEXWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // SCard provides a mock function for the type MockCmdable
 func (_mock *MockCmdable) SCard(ctx context.Context, key string) *redis.IntCmd {
 	ret := _mock.Called(ctx, key)
@@ -25690,6 +26808,412 @@ func (_c *MockCmdable_SDiffStore_Call) Return(intCmd *redis.IntCmd) *MockCmdable
 }
 
 func (_c *MockCmdable_SDiffStore_Call) RunAndReturn(run func(ctx context.Context, destination string, keys ...string) *redis.IntCmd) *MockCmdable_SDiffStore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpire provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SExpire(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpire")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SExpire_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpire'
+type MockCmdable_SExpire_Call struct {
+	*mock.Call
+}
+
+// SExpire is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - members ...string
+func (_e *MockCmdable_Expecter) SExpire(ctx any, key any, expiration any, members ...any) *MockCmdable_SExpire_Call {
+	return &MockCmdable_SExpire_Call{Call: _e.mock.On("SExpire",
+		append([]any{ctx, key, expiration}, members...)...)}
+}
+
+func (_c *MockCmdable_SExpire_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, members ...string)) *MockCmdable_SExpire_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SExpire_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SExpire_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SExpire_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd) *MockCmdable_SExpire_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireAt provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SExpireAt(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireAt")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SExpireAt_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireAt'
+type MockCmdable_SExpireAt_Call struct {
+	*mock.Call
+}
+
+// SExpireAt is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - members ...string
+func (_e *MockCmdable_Expecter) SExpireAt(ctx any, key any, tm any, members ...any) *MockCmdable_SExpireAt_Call {
+	return &MockCmdable_SExpireAt_Call{Call: _e.mock.On("SExpireAt",
+		append([]any{ctx, key, tm}, members...)...)}
+}
+
+func (_c *MockCmdable_SExpireAt_Call) Run(run func(ctx context.Context, key string, tm time.Time, members ...string)) *MockCmdable_SExpireAt_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SExpireAt_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SExpireAt_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SExpireAt_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd) *MockCmdable_SExpireAt_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireAtWithArgs provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SExpireAtWithArgs(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireAtWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SExpireAtWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireAtWithArgs'
+type MockCmdable_SExpireAtWithArgs_Call struct {
+	*mock.Call
+}
+
+// SExpireAtWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockCmdable_Expecter) SExpireAtWithArgs(ctx any, key any, tm any, condition any, members ...any) *MockCmdable_SExpireAtWithArgs_Call {
+	return &MockCmdable_SExpireAtWithArgs_Call{Call: _e.mock.On("SExpireAtWithArgs",
+		append([]any{ctx, key, tm, condition}, members...)...)}
+}
+
+func (_c *MockCmdable_SExpireAtWithArgs_Call) Run(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string)) *MockCmdable_SExpireAtWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SExpireAtWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SExpireAtWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SExpireAtWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockCmdable_SExpireAtWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireTime provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SExpireTime(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireTime")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SExpireTime_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireTime'
+type MockCmdable_SExpireTime_Call struct {
+	*mock.Call
+}
+
+// SExpireTime is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockCmdable_Expecter) SExpireTime(ctx any, key any, members ...any) *MockCmdable_SExpireTime_Call {
+	return &MockCmdable_SExpireTime_Call{Call: _e.mock.On("SExpireTime",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockCmdable_SExpireTime_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockCmdable_SExpireTime_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SExpireTime_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SExpireTime_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SExpireTime_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockCmdable_SExpireTime_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireWithArgs provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SExpireWithArgs(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SExpireWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireWithArgs'
+type MockCmdable_SExpireWithArgs_Call struct {
+	*mock.Call
+}
+
+// SExpireWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockCmdable_Expecter) SExpireWithArgs(ctx any, key any, expiration any, condition any, members ...any) *MockCmdable_SExpireWithArgs_Call {
+	return &MockCmdable_SExpireWithArgs_Call{Call: _e.mock.On("SExpireWithArgs",
+		append([]any{ctx, key, expiration, condition}, members...)...)}
+}
+
+func (_c *MockCmdable_SExpireWithArgs_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string)) *MockCmdable_SExpireWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SExpireWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SExpireWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SExpireWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockCmdable_SExpireWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -26238,6 +27762,560 @@ func (_c *MockCmdable_SMove_Call) RunAndReturn(run func(ctx context.Context, sou
 	return _c
 }
 
+// SPExpire provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPExpire(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpire")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPExpire_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpire'
+type MockCmdable_SPExpire_Call struct {
+	*mock.Call
+}
+
+// SPExpire is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPExpire(ctx any, key any, expiration any, members ...any) *MockCmdable_SPExpire_Call {
+	return &MockCmdable_SPExpire_Call{Call: _e.mock.On("SPExpire",
+		append([]any{ctx, key, expiration}, members...)...)}
+}
+
+func (_c *MockCmdable_SPExpire_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, members ...string)) *MockCmdable_SPExpire_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPExpire_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPExpire_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPExpire_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd) *MockCmdable_SPExpire_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireAt provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPExpireAt(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireAt")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPExpireAt_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireAt'
+type MockCmdable_SPExpireAt_Call struct {
+	*mock.Call
+}
+
+// SPExpireAt is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPExpireAt(ctx any, key any, tm any, members ...any) *MockCmdable_SPExpireAt_Call {
+	return &MockCmdable_SPExpireAt_Call{Call: _e.mock.On("SPExpireAt",
+		append([]any{ctx, key, tm}, members...)...)}
+}
+
+func (_c *MockCmdable_SPExpireAt_Call) Run(run func(ctx context.Context, key string, tm time.Time, members ...string)) *MockCmdable_SPExpireAt_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireAt_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPExpireAt_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireAt_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd) *MockCmdable_SPExpireAt_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireAtWithArgs provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPExpireAtWithArgs(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireAtWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPExpireAtWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireAtWithArgs'
+type MockCmdable_SPExpireAtWithArgs_Call struct {
+	*mock.Call
+}
+
+// SPExpireAtWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPExpireAtWithArgs(ctx any, key any, tm any, condition any, members ...any) *MockCmdable_SPExpireAtWithArgs_Call {
+	return &MockCmdable_SPExpireAtWithArgs_Call{Call: _e.mock.On("SPExpireAtWithArgs",
+		append([]any{ctx, key, tm, condition}, members...)...)}
+}
+
+func (_c *MockCmdable_SPExpireAtWithArgs_Call) Run(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string)) *MockCmdable_SPExpireAtWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireAtWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPExpireAtWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireAtWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockCmdable_SPExpireAtWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireTime provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPExpireTime(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireTime")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPExpireTime_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireTime'
+type MockCmdable_SPExpireTime_Call struct {
+	*mock.Call
+}
+
+// SPExpireTime is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPExpireTime(ctx any, key any, members ...any) *MockCmdable_SPExpireTime_Call {
+	return &MockCmdable_SPExpireTime_Call{Call: _e.mock.On("SPExpireTime",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockCmdable_SPExpireTime_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockCmdable_SPExpireTime_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireTime_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPExpireTime_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireTime_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockCmdable_SPExpireTime_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireWithArgs provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPExpireWithArgs(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPExpireWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireWithArgs'
+type MockCmdable_SPExpireWithArgs_Call struct {
+	*mock.Call
+}
+
+// SPExpireWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPExpireWithArgs(ctx any, key any, expiration any, condition any, members ...any) *MockCmdable_SPExpireWithArgs_Call {
+	return &MockCmdable_SPExpireWithArgs_Call{Call: _e.mock.On("SPExpireWithArgs",
+		append([]any{ctx, key, expiration, condition}, members...)...)}
+}
+
+func (_c *MockCmdable_SPExpireWithArgs_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string)) *MockCmdable_SPExpireWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPExpireWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPExpireWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockCmdable_SPExpireWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPTTL provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPTTL(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPTTL")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPTTL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPTTL'
+type MockCmdable_SPTTL_Call struct {
+	*mock.Call
+}
+
+// SPTTL is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPTTL(ctx any, key any, members ...any) *MockCmdable_SPTTL_Call {
+	return &MockCmdable_SPTTL_Call{Call: _e.mock.On("SPTTL",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockCmdable_SPTTL_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockCmdable_SPTTL_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPTTL_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPTTL_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPTTL_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockCmdable_SPTTL_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPersist provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) SPersist(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPersist")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_SPersist_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPersist'
+type MockCmdable_SPersist_Call struct {
+	*mock.Call
+}
+
+// SPersist is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockCmdable_Expecter) SPersist(ctx any, key any, members ...any) *MockCmdable_SPersist_Call {
+	return &MockCmdable_SPersist_Call{Call: _e.mock.On("SPersist",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockCmdable_SPersist_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockCmdable_SPersist_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_SPersist_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_SPersist_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_SPersist_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockCmdable_SPersist_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // SPop provides a mock function for the type MockCmdable
 func (_mock *MockCmdable) SPop(ctx context.Context, key string) *redis.StringCmd {
 	ret := _mock.Called(ctx, key)
@@ -26698,6 +28776,80 @@ func (_c *MockCmdable_SScan_Call) Return(scanCmd *redis.ScanCmd) *MockCmdable_SS
 }
 
 func (_c *MockCmdable_SScan_Call) RunAndReturn(run func(ctx context.Context, key string, cursor uint64, match string, count int64) *redis.ScanCmd) *MockCmdable_SScan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// STTL provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) STTL(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for STTL")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_STTL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'STTL'
+type MockCmdable_STTL_Call struct {
+	*mock.Call
+}
+
+// STTL is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockCmdable_Expecter) STTL(ctx any, key any, members ...any) *MockCmdable_STTL_Call {
+	return &MockCmdable_STTL_Call{Call: _e.mock.On("STTL",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockCmdable_STTL_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockCmdable_STTL_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_STTL_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockCmdable_STTL_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_STTL_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockCmdable_STTL_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -30771,8 +32923,8 @@ func (_c *MockCmdable_TSCreateWithArgs_Call) RunAndReturn(run func(ctx context.C
 }
 
 // TSDecrBy provides a mock function for the type MockCmdable
-func (_mock *MockCmdable) TSDecrBy(ctx context.Context, Key string, timestamp float64) *redis.IntCmd {
-	ret := _mock.Called(ctx, Key, timestamp)
+func (_mock *MockCmdable) TSDecrBy(ctx context.Context, Key string, value float64) *redis.IntCmd {
+	ret := _mock.Called(ctx, Key, value)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSDecrBy")
@@ -30780,7 +32932,7 @@ func (_mock *MockCmdable) TSDecrBy(ctx context.Context, Key string, timestamp fl
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, Key, timestamp)
+		r0 = returnFunc(ctx, Key, value)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -30797,12 +32949,12 @@ type MockCmdable_TSDecrBy_Call struct {
 // TSDecrBy is a helper method to define mock.On call
 //   - ctx context.Context
 //   - Key string
-//   - timestamp float64
-func (_e *MockCmdable_Expecter) TSDecrBy(ctx any, Key any, timestamp any) *MockCmdable_TSDecrBy_Call {
-	return &MockCmdable_TSDecrBy_Call{Call: _e.mock.On("TSDecrBy", ctx, Key, timestamp)}
+//   - value float64
+func (_e *MockCmdable_Expecter) TSDecrBy(ctx any, Key any, value any) *MockCmdable_TSDecrBy_Call {
+	return &MockCmdable_TSDecrBy_Call{Call: _e.mock.On("TSDecrBy", ctx, Key, value)}
 }
 
-func (_c *MockCmdable_TSDecrBy_Call) Run(run func(ctx context.Context, Key string, timestamp float64)) *MockCmdable_TSDecrBy_Call {
+func (_c *MockCmdable_TSDecrBy_Call) Run(run func(ctx context.Context, Key string, value float64)) *MockCmdable_TSDecrBy_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -30830,14 +32982,14 @@ func (_c *MockCmdable_TSDecrBy_Call) Return(intCmd *redis.IntCmd) *MockCmdable_T
 	return _c
 }
 
-func (_c *MockCmdable_TSDecrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, timestamp float64) *redis.IntCmd) *MockCmdable_TSDecrBy_Call {
+func (_c *MockCmdable_TSDecrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, value float64) *redis.IntCmd) *MockCmdable_TSDecrBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // TSDecrByWithArgs provides a mock function for the type MockCmdable
-func (_mock *MockCmdable) TSDecrByWithArgs(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
-	ret := _mock.Called(ctx, key, timestamp, options)
+func (_mock *MockCmdable) TSDecrByWithArgs(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, value, options)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSDecrByWithArgs")
@@ -30845,7 +32997,7 @@ func (_mock *MockCmdable) TSDecrByWithArgs(ctx context.Context, key string, time
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64, *redis.TSIncrDecrOptions) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, key, timestamp, options)
+		r0 = returnFunc(ctx, key, value, options)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -30862,13 +33014,13 @@ type MockCmdable_TSDecrByWithArgs_Call struct {
 // TSDecrByWithArgs is a helper method to define mock.On call
 //   - ctx context.Context
 //   - key string
-//   - timestamp float64
+//   - value float64
 //   - options *redis.TSIncrDecrOptions
-func (_e *MockCmdable_Expecter) TSDecrByWithArgs(ctx any, key any, timestamp any, options any) *MockCmdable_TSDecrByWithArgs_Call {
-	return &MockCmdable_TSDecrByWithArgs_Call{Call: _e.mock.On("TSDecrByWithArgs", ctx, key, timestamp, options)}
+func (_e *MockCmdable_Expecter) TSDecrByWithArgs(ctx any, key any, value any, options any) *MockCmdable_TSDecrByWithArgs_Call {
+	return &MockCmdable_TSDecrByWithArgs_Call{Call: _e.mock.On("TSDecrByWithArgs", ctx, key, value, options)}
 }
 
-func (_c *MockCmdable_TSDecrByWithArgs_Call) Run(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions)) *MockCmdable_TSDecrByWithArgs_Call {
+func (_c *MockCmdable_TSDecrByWithArgs_Call) Run(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions)) *MockCmdable_TSDecrByWithArgs_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -30901,7 +33053,7 @@ func (_c *MockCmdable_TSDecrByWithArgs_Call) Return(intCmd *redis.IntCmd) *MockC
 	return _c
 }
 
-func (_c *MockCmdable_TSDecrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockCmdable_TSDecrByWithArgs_Call {
+func (_c *MockCmdable_TSDecrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockCmdable_TSDecrByWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -31167,8 +33319,8 @@ func (_c *MockCmdable_TSGetWithArgs_Call) RunAndReturn(run func(ctx context.Cont
 }
 
 // TSIncrBy provides a mock function for the type MockCmdable
-func (_mock *MockCmdable) TSIncrBy(ctx context.Context, Key string, timestamp float64) *redis.IntCmd {
-	ret := _mock.Called(ctx, Key, timestamp)
+func (_mock *MockCmdable) TSIncrBy(ctx context.Context, Key string, value float64) *redis.IntCmd {
+	ret := _mock.Called(ctx, Key, value)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSIncrBy")
@@ -31176,7 +33328,7 @@ func (_mock *MockCmdable) TSIncrBy(ctx context.Context, Key string, timestamp fl
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, Key, timestamp)
+		r0 = returnFunc(ctx, Key, value)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -31193,12 +33345,12 @@ type MockCmdable_TSIncrBy_Call struct {
 // TSIncrBy is a helper method to define mock.On call
 //   - ctx context.Context
 //   - Key string
-//   - timestamp float64
-func (_e *MockCmdable_Expecter) TSIncrBy(ctx any, Key any, timestamp any) *MockCmdable_TSIncrBy_Call {
-	return &MockCmdable_TSIncrBy_Call{Call: _e.mock.On("TSIncrBy", ctx, Key, timestamp)}
+//   - value float64
+func (_e *MockCmdable_Expecter) TSIncrBy(ctx any, Key any, value any) *MockCmdable_TSIncrBy_Call {
+	return &MockCmdable_TSIncrBy_Call{Call: _e.mock.On("TSIncrBy", ctx, Key, value)}
 }
 
-func (_c *MockCmdable_TSIncrBy_Call) Run(run func(ctx context.Context, Key string, timestamp float64)) *MockCmdable_TSIncrBy_Call {
+func (_c *MockCmdable_TSIncrBy_Call) Run(run func(ctx context.Context, Key string, value float64)) *MockCmdable_TSIncrBy_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -31226,14 +33378,14 @@ func (_c *MockCmdable_TSIncrBy_Call) Return(intCmd *redis.IntCmd) *MockCmdable_T
 	return _c
 }
 
-func (_c *MockCmdable_TSIncrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, timestamp float64) *redis.IntCmd) *MockCmdable_TSIncrBy_Call {
+func (_c *MockCmdable_TSIncrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, value float64) *redis.IntCmd) *MockCmdable_TSIncrBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // TSIncrByWithArgs provides a mock function for the type MockCmdable
-func (_mock *MockCmdable) TSIncrByWithArgs(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
-	ret := _mock.Called(ctx, key, timestamp, options)
+func (_mock *MockCmdable) TSIncrByWithArgs(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, value, options)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSIncrByWithArgs")
@@ -31241,7 +33393,7 @@ func (_mock *MockCmdable) TSIncrByWithArgs(ctx context.Context, key string, time
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64, *redis.TSIncrDecrOptions) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, key, timestamp, options)
+		r0 = returnFunc(ctx, key, value, options)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -31258,13 +33410,13 @@ type MockCmdable_TSIncrByWithArgs_Call struct {
 // TSIncrByWithArgs is a helper method to define mock.On call
 //   - ctx context.Context
 //   - key string
-//   - timestamp float64
+//   - value float64
 //   - options *redis.TSIncrDecrOptions
-func (_e *MockCmdable_Expecter) TSIncrByWithArgs(ctx any, key any, timestamp any, options any) *MockCmdable_TSIncrByWithArgs_Call {
-	return &MockCmdable_TSIncrByWithArgs_Call{Call: _e.mock.On("TSIncrByWithArgs", ctx, key, timestamp, options)}
+func (_e *MockCmdable_Expecter) TSIncrByWithArgs(ctx any, key any, value any, options any) *MockCmdable_TSIncrByWithArgs_Call {
+	return &MockCmdable_TSIncrByWithArgs_Call{Call: _e.mock.On("TSIncrByWithArgs", ctx, key, value, options)}
 }
 
-func (_c *MockCmdable_TSIncrByWithArgs_Call) Run(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions)) *MockCmdable_TSIncrByWithArgs_Call {
+func (_c *MockCmdable_TSIncrByWithArgs_Call) Run(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions)) *MockCmdable_TSIncrByWithArgs_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -31297,7 +33449,7 @@ func (_c *MockCmdable_TSIncrByWithArgs_Call) Return(intCmd *redis.IntCmd) *MockC
 	return _c
 }
 
-func (_c *MockCmdable_TSIncrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockCmdable_TSIncrByWithArgs_Call {
+func (_c *MockCmdable_TSIncrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockCmdable_TSIncrByWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -39412,6 +41564,480 @@ func (_c *MockCmdable_ZMScore_Call) Return(floatSliceCmd *redis.FloatSliceCmd) *
 }
 
 func (_c *MockCmdable_ZMScore_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.FloatSliceCmd) *MockCmdable_ZMScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMove provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ZMove(ctx context.Context, source string, destination string, end string) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMove")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ZMove_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMove'
+type MockCmdable_ZMove_Call struct {
+	*mock.Call
+}
+
+// ZMove is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+func (_e *MockCmdable_Expecter) ZMove(ctx any, source any, destination any, end any) *MockCmdable_ZMove_Call {
+	return &MockCmdable_ZMove_Call{Call: _e.mock.On("ZMove", ctx, source, destination, end)}
+}
+
+func (_c *MockCmdable_ZMove_Call) Run(run func(ctx context.Context, source string, destination string, end string)) *MockCmdable_ZMove_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ZMove_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_ZMove_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ZMove_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string) *redis.ZSliceCmd) *MockCmdable_ZMove_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveByScore provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ZMoveByScore(ctx context.Context, source string, destination string, min string, max string) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, min, max)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveByScore")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, min, max)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ZMoveByScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveByScore'
+type MockCmdable_ZMoveByScore_Call struct {
+	*mock.Call
+}
+
+// ZMoveByScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - min string
+//   - max string
+func (_e *MockCmdable_Expecter) ZMoveByScore(ctx any, source any, destination any, min any, max any) *MockCmdable_ZMoveByScore_Call {
+	return &MockCmdable_ZMoveByScore_Call{Call: _e.mock.On("ZMoveByScore", ctx, source, destination, min, max)}
+}
+
+func (_c *MockCmdable_ZMoveByScore_Call) Run(run func(ctx context.Context, source string, destination string, min string, max string)) *MockCmdable_ZMoveByScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 string
+		if args[4] != nil {
+			arg4 = args[4].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveByScore_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_ZMoveByScore_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveByScore_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, min string, max string) *redis.ZSliceCmd) *MockCmdable_ZMoveByScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveByScoreCount provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ZMoveByScoreCount(ctx context.Context, source string, destination string, min string, max string, count int64) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, min, max, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveByScoreCount")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, string, int64) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, min, max, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ZMoveByScoreCount_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveByScoreCount'
+type MockCmdable_ZMoveByScoreCount_Call struct {
+	*mock.Call
+}
+
+// ZMoveByScoreCount is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - min string
+//   - max string
+//   - count int64
+func (_e *MockCmdable_Expecter) ZMoveByScoreCount(ctx any, source any, destination any, min any, max any, count any) *MockCmdable_ZMoveByScoreCount_Call {
+	return &MockCmdable_ZMoveByScoreCount_Call{Call: _e.mock.On("ZMoveByScoreCount", ctx, source, destination, min, max, count)}
+}
+
+func (_c *MockCmdable_ZMoveByScoreCount_Call) Run(run func(ctx context.Context, source string, destination string, min string, max string, count int64)) *MockCmdable_ZMoveByScoreCount_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 string
+		if args[4] != nil {
+			arg4 = args[4].(string)
+		}
+		var arg5 int64
+		if args[5] != nil {
+			arg5 = args[5].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveByScoreCount_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_ZMoveByScoreCount_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveByScoreCount_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, min string, max string, count int64) *redis.ZSliceCmd) *MockCmdable_ZMoveByScoreCount_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveCount provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ZMoveCount(ctx context.Context, source string, destination string, end string, count int64) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveCount")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, int64) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ZMoveCount_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveCount'
+type MockCmdable_ZMoveCount_Call struct {
+	*mock.Call
+}
+
+// ZMoveCount is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+//   - count int64
+func (_e *MockCmdable_Expecter) ZMoveCount(ctx any, source any, destination any, end any, count any) *MockCmdable_ZMoveCount_Call {
+	return &MockCmdable_ZMoveCount_Call{Call: _e.mock.On("ZMoveCount", ctx, source, destination, end, count)}
+}
+
+func (_c *MockCmdable_ZMoveCount_Call) Run(run func(ctx context.Context, source string, destination string, end string, count int64)) *MockCmdable_ZMoveCount_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 int64
+		if args[4] != nil {
+			arg4 = args[4].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveCount_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_ZMoveCount_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveCount_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string, count int64) *redis.ZSliceCmd) *MockCmdable_ZMoveCount_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveMember provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ZMoveMember(ctx context.Context, source string, destination string, members ...string) *redis.ZSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, source, destination, members)
+	} else {
+		tmpRet = _mock.Called(ctx, source, destination)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveMember")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, ...string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ZMoveMember_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveMember'
+type MockCmdable_ZMoveMember_Call struct {
+	*mock.Call
+}
+
+// ZMoveMember is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - members ...string
+func (_e *MockCmdable_Expecter) ZMoveMember(ctx any, source any, destination any, members ...any) *MockCmdable_ZMoveMember_Call {
+	return &MockCmdable_ZMoveMember_Call{Call: _e.mock.On("ZMoveMember",
+		append([]any{ctx, source, destination}, members...)...)}
+}
+
+func (_c *MockCmdable_ZMoveMember_Call) Run(run func(ctx context.Context, source string, destination string, members ...string)) *MockCmdable_ZMoveMember_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveMember_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_ZMoveMember_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveMember_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, members ...string) *redis.ZSliceCmd) *MockCmdable_ZMoveMember_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveMemberWithArgs provides a mock function for the type MockCmdable
+func (_mock *MockCmdable) ZMoveMemberWithArgs(ctx context.Context, source string, destination string, condition redis.ZMoveMemberCondition, members ...string) *redis.ZSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, source, destination, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, source, destination, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveMemberWithArgs")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, redis.ZMoveMemberCondition, ...string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockCmdable_ZMoveMemberWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveMemberWithArgs'
+type MockCmdable_ZMoveMemberWithArgs_Call struct {
+	*mock.Call
+}
+
+// ZMoveMemberWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - condition redis.ZMoveMemberCondition
+//   - members ...string
+func (_e *MockCmdable_Expecter) ZMoveMemberWithArgs(ctx any, source any, destination any, condition any, members ...any) *MockCmdable_ZMoveMemberWithArgs_Call {
+	return &MockCmdable_ZMoveMemberWithArgs_Call{Call: _e.mock.On("ZMoveMemberWithArgs",
+		append([]any{ctx, source, destination, condition}, members...)...)}
+}
+
+func (_c *MockCmdable_ZMoveMemberWithArgs_Call) Run(run func(ctx context.Context, source string, destination string, condition redis.ZMoveMemberCondition, members ...string)) *MockCmdable_ZMoveMemberWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 redis.ZMoveMemberCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.ZMoveMemberCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveMemberWithArgs_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockCmdable_ZMoveMemberWithArgs_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockCmdable_ZMoveMemberWithArgs_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, condition redis.ZMoveMemberCondition, members ...string) *redis.ZSliceCmd) *MockCmdable_ZMoveMemberWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }

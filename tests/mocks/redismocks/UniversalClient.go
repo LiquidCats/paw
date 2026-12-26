@@ -352,6 +352,65 @@ func (_c *MockUniversalClient_ACLGenPass_Call) RunAndReturn(run func(ctx context
 	return _c
 }
 
+// ACLGetUser provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ACLGetUser(ctx context.Context, username string) *redis.ACLUserCmd {
+	ret := _mock.Called(ctx, username)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ACLGetUser")
+	}
+
+	var r0 *redis.ACLUserCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *redis.ACLUserCmd); ok {
+		r0 = returnFunc(ctx, username)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ACLUserCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ACLGetUser_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ACLGetUser'
+type MockUniversalClient_ACLGetUser_Call struct {
+	*mock.Call
+}
+
+// ACLGetUser is a helper method to define mock.On call
+//   - ctx context.Context
+//   - username string
+func (_e *MockUniversalClient_Expecter) ACLGetUser(ctx any, username any) *MockUniversalClient_ACLGetUser_Call {
+	return &MockUniversalClient_ACLGetUser_Call{Call: _e.mock.On("ACLGetUser", ctx, username)}
+}
+
+func (_c *MockUniversalClient_ACLGetUser_Call) Run(run func(ctx context.Context, username string)) *MockUniversalClient_ACLGetUser_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ACLGetUser_Call) Return(aCLUserCmd *redis.ACLUserCmd) *MockUniversalClient_ACLGetUser_Call {
+	_c.Call.Return(aCLUserCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ACLGetUser_Call) RunAndReturn(run func(ctx context.Context, username string) *redis.ACLUserCmd) *MockUniversalClient_ACLGetUser_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // ACLList provides a mock function for the type MockUniversalClient
 func (_mock *MockUniversalClient) ACLList(ctx context.Context) *redis.StringSliceCmd {
 	ret := _mock.Called(ctx)
@@ -4757,6 +4816,166 @@ func (_c *MockUniversalClient_BZMPop_Call) RunAndReturn(run func(ctx context.Con
 	return _c
 }
 
+// BZMove provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BZMove(ctx context.Context, source string, destination string, end string, timeout time.Duration) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end, timeout)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BZMove")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, time.Duration) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end, timeout)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BZMove_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BZMove'
+type MockUniversalClient_BZMove_Call struct {
+	*mock.Call
+}
+
+// BZMove is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+//   - timeout time.Duration
+func (_e *MockUniversalClient_Expecter) BZMove(ctx any, source any, destination any, end any, timeout any) *MockUniversalClient_BZMove_Call {
+	return &MockUniversalClient_BZMove_Call{Call: _e.mock.On("BZMove", ctx, source, destination, end, timeout)}
+}
+
+func (_c *MockUniversalClient_BZMove_Call) Run(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration)) *MockUniversalClient_BZMove_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 time.Duration
+		if args[4] != nil {
+			arg4 = args[4].(time.Duration)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BZMove_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_BZMove_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BZMove_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration) *redis.ZSliceCmd) *MockUniversalClient_BZMove_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BZMoveCount provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BZMoveCount(ctx context.Context, source string, destination string, end string, timeout time.Duration, count int64) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end, timeout, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BZMoveCount")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, time.Duration, int64) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end, timeout, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BZMoveCount_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BZMoveCount'
+type MockUniversalClient_BZMoveCount_Call struct {
+	*mock.Call
+}
+
+// BZMoveCount is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+//   - timeout time.Duration
+//   - count int64
+func (_e *MockUniversalClient_Expecter) BZMoveCount(ctx any, source any, destination any, end any, timeout any, count any) *MockUniversalClient_BZMoveCount_Call {
+	return &MockUniversalClient_BZMoveCount_Call{Call: _e.mock.On("BZMoveCount", ctx, source, destination, end, timeout, count)}
+}
+
+func (_c *MockUniversalClient_BZMoveCount_Call) Run(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration, count int64)) *MockUniversalClient_BZMoveCount_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 time.Duration
+		if args[4] != nil {
+			arg4 = args[4].(time.Duration)
+		}
+		var arg5 int64
+		if args[5] != nil {
+			arg5 = args[5].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BZMoveCount_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_BZMoveCount_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BZMoveCount_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string, timeout time.Duration, count int64) *redis.ZSliceCmd) *MockUniversalClient_BZMoveCount_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // BZPopMax provides a mock function for the type MockUniversalClient
 func (_mock *MockUniversalClient) BZPopMax(ctx context.Context, timeout time.Duration, keys ...string) *redis.ZWithKeyCmd {
 	var tmpRet mock.Arguments
@@ -5970,6 +6189,414 @@ func (_c *MockUniversalClient_BitPosSpan_Call) RunAndReturn(run func(ctx context
 	return _c
 }
 
+// BitRangeIntArray provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BitRangeIntArray(ctx context.Context, key string, start int64, end int64) *redis.IntSliceCmd {
+	ret := _mock.Called(ctx, key, start, end)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BitRangeIntArray")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, int64) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, start, end)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BitRangeIntArray_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BitRangeIntArray'
+type MockUniversalClient_BitRangeIntArray_Call struct {
+	*mock.Call
+}
+
+// BitRangeIntArray is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - start int64
+//   - end int64
+func (_e *MockUniversalClient_Expecter) BitRangeIntArray(ctx any, key any, start any, end any) *MockUniversalClient_BitRangeIntArray_Call {
+	return &MockUniversalClient_BitRangeIntArray_Call{Call: _e.mock.On("BitRangeIntArray", ctx, key, start, end)}
+}
+
+func (_c *MockUniversalClient_BitRangeIntArray_Call) Run(run func(ctx context.Context, key string, start int64, end int64)) *MockUniversalClient_BitRangeIntArray_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BitRangeIntArray_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_BitRangeIntArray_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BitRangeIntArray_Call) RunAndReturn(run func(ctx context.Context, key string, start int64, end int64) *redis.IntSliceCmd) *MockUniversalClient_BitRangeIntArray_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BitRangeIntArrayWithOptions provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BitRangeIntArrayWithOptions(ctx context.Context, key string, start int64, end int64, opts *redis.BitRangeIntArrayOptions) *redis.IntSliceCmd {
+	ret := _mock.Called(ctx, key, start, end, opts)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BitRangeIntArrayWithOptions")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, int64, *redis.BitRangeIntArrayOptions) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, start, end, opts)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BitRangeIntArrayWithOptions_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BitRangeIntArrayWithOptions'
+type MockUniversalClient_BitRangeIntArrayWithOptions_Call struct {
+	*mock.Call
+}
+
+// BitRangeIntArrayWithOptions is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - start int64
+//   - end int64
+//   - opts *redis.BitRangeIntArrayOptions
+func (_e *MockUniversalClient_Expecter) BitRangeIntArrayWithOptions(ctx any, key any, start any, end any, opts any) *MockUniversalClient_BitRangeIntArrayWithOptions_Call {
+	return &MockUniversalClient_BitRangeIntArrayWithOptions_Call{Call: _e.mock.On("BitRangeIntArrayWithOptions", ctx, key, start, end, opts)}
+}
+
+func (_c *MockUniversalClient_BitRangeIntArrayWithOptions_Call) Run(run func(ctx context.Context, key string, start int64, end int64, opts *redis.BitRangeIntArrayOptions)) *MockUniversalClient_BitRangeIntArrayWithOptions_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		var arg4 *redis.BitRangeIntArrayOptions
+		if args[4] != nil {
+			arg4 = args[4].(*redis.BitRangeIntArrayOptions)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BitRangeIntArrayWithOptions_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_BitRangeIntArrayWithOptions_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BitRangeIntArrayWithOptions_Call) RunAndReturn(run func(ctx context.Context, key string, start int64, end int64, opts *redis.BitRangeIntArrayOptions) *redis.IntSliceCmd) *MockUniversalClient_BitRangeIntArrayWithOptions_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessClear provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BlessClear(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, flag)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessClear")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, redis.BlessFlag) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, flag)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BlessClear_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessClear'
+type MockUniversalClient_BlessClear_Call struct {
+	*mock.Call
+}
+
+// BlessClear is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - flag redis.BlessFlag
+func (_e *MockUniversalClient_Expecter) BlessClear(ctx any, key any, flag any) *MockUniversalClient_BlessClear_Call {
+	return &MockUniversalClient_BlessClear_Call{Call: _e.mock.On("BlessClear", ctx, key, flag)}
+}
+
+func (_c *MockUniversalClient_BlessClear_Call) Run(run func(ctx context.Context, key string, flag redis.BlessFlag)) *MockUniversalClient_BlessClear_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 redis.BlessFlag
+		if args[2] != nil {
+			arg2 = args[2].(redis.BlessFlag)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessClear_Call) Return(intCmd *redis.IntCmd) *MockUniversalClient_BlessClear_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessClear_Call) RunAndReturn(run func(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd) *MockUniversalClient_BlessClear_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessGet provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BlessGet(ctx context.Context, key string) *redis.StringSliceCmd {
+	ret := _mock.Called(ctx, key)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessGet")
+	}
+
+	var r0 *redis.StringSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *redis.StringSliceCmd); ok {
+		r0 = returnFunc(ctx, key)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StringSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BlessGet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessGet'
+type MockUniversalClient_BlessGet_Call struct {
+	*mock.Call
+}
+
+// BlessGet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+func (_e *MockUniversalClient_Expecter) BlessGet(ctx any, key any) *MockUniversalClient_BlessGet_Call {
+	return &MockUniversalClient_BlessGet_Call{Call: _e.mock.On("BlessGet", ctx, key)}
+}
+
+func (_c *MockUniversalClient_BlessGet_Call) Run(run func(ctx context.Context, key string)) *MockUniversalClient_BlessGet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessGet_Call) Return(stringSliceCmd *redis.StringSliceCmd) *MockUniversalClient_BlessGet_Call {
+	_c.Call.Return(stringSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessGet_Call) RunAndReturn(run func(ctx context.Context, key string) *redis.StringSliceCmd) *MockUniversalClient_BlessGet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessScan provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BlessScan(ctx context.Context, cursor uint64, flag redis.BlessFlag, count int64) *redis.ScanCmd {
+	ret := _mock.Called(ctx, cursor, flag, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessScan")
+	}
+
+	var r0 *redis.ScanCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, uint64, redis.BlessFlag, int64) *redis.ScanCmd); ok {
+		r0 = returnFunc(ctx, cursor, flag, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ScanCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BlessScan_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessScan'
+type MockUniversalClient_BlessScan_Call struct {
+	*mock.Call
+}
+
+// BlessScan is a helper method to define mock.On call
+//   - ctx context.Context
+//   - cursor uint64
+//   - flag redis.BlessFlag
+//   - count int64
+func (_e *MockUniversalClient_Expecter) BlessScan(ctx any, cursor any, flag any, count any) *MockUniversalClient_BlessScan_Call {
+	return &MockUniversalClient_BlessScan_Call{Call: _e.mock.On("BlessScan", ctx, cursor, flag, count)}
+}
+
+func (_c *MockUniversalClient_BlessScan_Call) Run(run func(ctx context.Context, cursor uint64, flag redis.BlessFlag, count int64)) *MockUniversalClient_BlessScan_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 uint64
+		if args[1] != nil {
+			arg1 = args[1].(uint64)
+		}
+		var arg2 redis.BlessFlag
+		if args[2] != nil {
+			arg2 = args[2].(redis.BlessFlag)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessScan_Call) Return(scanCmd *redis.ScanCmd) *MockUniversalClient_BlessScan_Call {
+	_c.Call.Return(scanCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessScan_Call) RunAndReturn(run func(ctx context.Context, cursor uint64, flag redis.BlessFlag, count int64) *redis.ScanCmd) *MockUniversalClient_BlessScan_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// BlessSet provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) BlessSet(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, flag)
+
+	if len(ret) == 0 {
+		panic("no return value specified for BlessSet")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, redis.BlessFlag) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, flag)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_BlessSet_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'BlessSet'
+type MockUniversalClient_BlessSet_Call struct {
+	*mock.Call
+}
+
+// BlessSet is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - flag redis.BlessFlag
+func (_e *MockUniversalClient_Expecter) BlessSet(ctx any, key any, flag any) *MockUniversalClient_BlessSet_Call {
+	return &MockUniversalClient_BlessSet_Call{Call: _e.mock.On("BlessSet", ctx, key, flag)}
+}
+
+func (_c *MockUniversalClient_BlessSet_Call) Run(run func(ctx context.Context, key string, flag redis.BlessFlag)) *MockUniversalClient_BlessSet_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 redis.BlessFlag
+		if args[2] != nil {
+			arg2 = args[2].(redis.BlessFlag)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessSet_Call) Return(intCmd *redis.IntCmd) *MockUniversalClient_BlessSet_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_BlessSet_Call) RunAndReturn(run func(ctx context.Context, key string, flag redis.BlessFlag) *redis.IntCmd) *MockUniversalClient_BlessSet_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CFAdd provides a mock function for the type MockUniversalClient
 func (_mock *MockUniversalClient) CFAdd(ctx context.Context, key string, element interface{}) *redis.BoolCmd {
 	ret := _mock.Called(ctx, key, element)
@@ -6096,6 +6723,65 @@ func (_c *MockUniversalClient_CFAddNX_Call) Return(boolCmd *redis.BoolCmd) *Mock
 }
 
 func (_c *MockUniversalClient_CFAddNX_Call) RunAndReturn(run func(ctx context.Context, key string, element interface{}) *redis.BoolCmd) *MockUniversalClient_CFAddNX_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CFCompact provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) CFCompact(ctx context.Context, key string) *redis.StatusCmd {
+	ret := _mock.Called(ctx, key)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CFCompact")
+	}
+
+	var r0 *redis.StatusCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string) *redis.StatusCmd); ok {
+		r0 = returnFunc(ctx, key)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StatusCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_CFCompact_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CFCompact'
+type MockUniversalClient_CFCompact_Call struct {
+	*mock.Call
+}
+
+// CFCompact is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+func (_e *MockUniversalClient_Expecter) CFCompact(ctx any, key any) *MockUniversalClient_CFCompact_Call {
+	return &MockUniversalClient_CFCompact_Call{Call: _e.mock.On("CFCompact", ctx, key)}
+}
+
+func (_c *MockUniversalClient_CFCompact_Call) Run(run func(ctx context.Context, key string)) *MockUniversalClient_CFCompact_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_CFCompact_Call) Return(statusCmd *redis.StatusCmd) *MockUniversalClient_CFCompact_Call {
+	_c.Call.Return(statusCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_CFCompact_Call) RunAndReturn(run func(ctx context.Context, key string) *redis.StatusCmd) *MockUniversalClient_CFCompact_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -7271,6 +7957,83 @@ func (_c *MockUniversalClient_CMSInitByDim_Call) RunAndReturn(run func(ctx conte
 	return _c
 }
 
+// CMSInitByDimCellSize provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) CMSInitByDimCellSize(ctx context.Context, key string, width int64, depth int64, cellSize int64) *redis.StatusCmd {
+	ret := _mock.Called(ctx, key, width, depth, cellSize)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CMSInitByDimCellSize")
+	}
+
+	var r0 *redis.StatusCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, int64, int64, int64) *redis.StatusCmd); ok {
+		r0 = returnFunc(ctx, key, width, depth, cellSize)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StatusCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_CMSInitByDimCellSize_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CMSInitByDimCellSize'
+type MockUniversalClient_CMSInitByDimCellSize_Call struct {
+	*mock.Call
+}
+
+// CMSInitByDimCellSize is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - width int64
+//   - depth int64
+//   - cellSize int64
+func (_e *MockUniversalClient_Expecter) CMSInitByDimCellSize(ctx any, key any, width any, depth any, cellSize any) *MockUniversalClient_CMSInitByDimCellSize_Call {
+	return &MockUniversalClient_CMSInitByDimCellSize_Call{Call: _e.mock.On("CMSInitByDimCellSize", ctx, key, width, depth, cellSize)}
+}
+
+func (_c *MockUniversalClient_CMSInitByDimCellSize_Call) Run(run func(ctx context.Context, key string, width int64, depth int64, cellSize int64)) *MockUniversalClient_CMSInitByDimCellSize_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 int64
+		if args[2] != nil {
+			arg2 = args[2].(int64)
+		}
+		var arg3 int64
+		if args[3] != nil {
+			arg3 = args[3].(int64)
+		}
+		var arg4 int64
+		if args[4] != nil {
+			arg4 = args[4].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_CMSInitByDimCellSize_Call) Return(statusCmd *redis.StatusCmd) *MockUniversalClient_CMSInitByDimCellSize_Call {
+	_c.Call.Return(statusCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_CMSInitByDimCellSize_Call) RunAndReturn(run func(ctx context.Context, key string, width int64, depth int64, cellSize int64) *redis.StatusCmd) *MockUniversalClient_CMSInitByDimCellSize_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // CMSInitByProb provides a mock function for the type MockUniversalClient
 func (_mock *MockUniversalClient) CMSInitByProb(ctx context.Context, key string, errorRate float64, probability float64) *redis.StatusCmd {
 	ret := _mock.Called(ctx, key, errorRate, probability)
@@ -7338,6 +8101,83 @@ func (_c *MockUniversalClient_CMSInitByProb_Call) Return(statusCmd *redis.Status
 }
 
 func (_c *MockUniversalClient_CMSInitByProb_Call) RunAndReturn(run func(ctx context.Context, key string, errorRate float64, probability float64) *redis.StatusCmd) *MockUniversalClient_CMSInitByProb_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// CMSInitByProbCellSize provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) CMSInitByProbCellSize(ctx context.Context, key string, errorRate float64, probability float64, cellSize int64) *redis.StatusCmd {
+	ret := _mock.Called(ctx, key, errorRate, probability, cellSize)
+
+	if len(ret) == 0 {
+		panic("no return value specified for CMSInitByProbCellSize")
+	}
+
+	var r0 *redis.StatusCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64, float64, int64) *redis.StatusCmd); ok {
+		r0 = returnFunc(ctx, key, errorRate, probability, cellSize)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.StatusCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_CMSInitByProbCellSize_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'CMSInitByProbCellSize'
+type MockUniversalClient_CMSInitByProbCellSize_Call struct {
+	*mock.Call
+}
+
+// CMSInitByProbCellSize is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - errorRate float64
+//   - probability float64
+//   - cellSize int64
+func (_e *MockUniversalClient_Expecter) CMSInitByProbCellSize(ctx any, key any, errorRate any, probability any, cellSize any) *MockUniversalClient_CMSInitByProbCellSize_Call {
+	return &MockUniversalClient_CMSInitByProbCellSize_Call{Call: _e.mock.On("CMSInitByProbCellSize", ctx, key, errorRate, probability, cellSize)}
+}
+
+func (_c *MockUniversalClient_CMSInitByProbCellSize_Call) Run(run func(ctx context.Context, key string, errorRate float64, probability float64, cellSize int64)) *MockUniversalClient_CMSInitByProbCellSize_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 float64
+		if args[2] != nil {
+			arg2 = args[2].(float64)
+		}
+		var arg3 float64
+		if args[3] != nil {
+			arg3 = args[3].(float64)
+		}
+		var arg4 int64
+		if args[4] != nil {
+			arg4 = args[4].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_CMSInitByProbCellSize_Call) Return(statusCmd *redis.StatusCmd) *MockUniversalClient_CMSInitByProbCellSize_Call {
+	_c.Call.Return(statusCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_CMSInitByProbCellSize_Call) RunAndReturn(run func(ctx context.Context, key string, errorRate float64, probability float64, cellSize int64) *redis.StatusCmd) *MockUniversalClient_CMSInitByProbCellSize_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -9686,6 +10526,130 @@ func (_c *MockUniversalClient_ClusterSlaves_Call) Return(stringSliceCmd *redis.S
 }
 
 func (_c *MockUniversalClient_ClusterSlaves_Call) RunAndReturn(run func(ctx context.Context, nodeID string) *redis.StringSliceCmd) *MockUniversalClient_ClusterSlaves_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClusterSlotStats provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ClusterSlotStats(ctx context.Context, startSlot int, endSlot int) *redis.ClusterSlotStatsCmd {
+	ret := _mock.Called(ctx, startSlot, endSlot)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClusterSlotStats")
+	}
+
+	var r0 *redis.ClusterSlotStatsCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, int, int) *redis.ClusterSlotStatsCmd); ok {
+		r0 = returnFunc(ctx, startSlot, endSlot)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ClusterSlotStatsCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ClusterSlotStats_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClusterSlotStats'
+type MockUniversalClient_ClusterSlotStats_Call struct {
+	*mock.Call
+}
+
+// ClusterSlotStats is a helper method to define mock.On call
+//   - ctx context.Context
+//   - startSlot int
+//   - endSlot int
+func (_e *MockUniversalClient_Expecter) ClusterSlotStats(ctx any, startSlot any, endSlot any) *MockUniversalClient_ClusterSlotStats_Call {
+	return &MockUniversalClient_ClusterSlotStats_Call{Call: _e.mock.On("ClusterSlotStats", ctx, startSlot, endSlot)}
+}
+
+func (_c *MockUniversalClient_ClusterSlotStats_Call) Run(run func(ctx context.Context, startSlot int, endSlot int)) *MockUniversalClient_ClusterSlotStats_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 int
+		if args[1] != nil {
+			arg1 = args[1].(int)
+		}
+		var arg2 int
+		if args[2] != nil {
+			arg2 = args[2].(int)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ClusterSlotStats_Call) Return(clusterSlotStatsCmd *redis.ClusterSlotStatsCmd) *MockUniversalClient_ClusterSlotStats_Call {
+	_c.Call.Return(clusterSlotStatsCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ClusterSlotStats_Call) RunAndReturn(run func(ctx context.Context, startSlot int, endSlot int) *redis.ClusterSlotStatsCmd) *MockUniversalClient_ClusterSlotStats_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ClusterSlotStatsOrderBy provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ClusterSlotStatsOrderBy(ctx context.Context, a *redis.ClusterSlotStatsOrderByArgs) *redis.ClusterSlotStatsCmd {
+	ret := _mock.Called(ctx, a)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ClusterSlotStatsOrderBy")
+	}
+
+	var r0 *redis.ClusterSlotStatsCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *redis.ClusterSlotStatsOrderByArgs) *redis.ClusterSlotStatsCmd); ok {
+		r0 = returnFunc(ctx, a)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ClusterSlotStatsCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ClusterSlotStatsOrderBy_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ClusterSlotStatsOrderBy'
+type MockUniversalClient_ClusterSlotStatsOrderBy_Call struct {
+	*mock.Call
+}
+
+// ClusterSlotStatsOrderBy is a helper method to define mock.On call
+//   - ctx context.Context
+//   - a *redis.ClusterSlotStatsOrderByArgs
+func (_e *MockUniversalClient_Expecter) ClusterSlotStatsOrderBy(ctx any, a any) *MockUniversalClient_ClusterSlotStatsOrderBy_Call {
+	return &MockUniversalClient_ClusterSlotStatsOrderBy_Call{Call: _e.mock.On("ClusterSlotStatsOrderBy", ctx, a)}
+}
+
+func (_c *MockUniversalClient_ClusterSlotStatsOrderBy_Call) Run(run func(ctx context.Context, a *redis.ClusterSlotStatsOrderByArgs)) *MockUniversalClient_ClusterSlotStatsOrderBy_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *redis.ClusterSlotStatsOrderByArgs
+		if args[1] != nil {
+			arg1 = args[1].(*redis.ClusterSlotStatsOrderByArgs)
+		}
+		run(
+			arg0,
+			arg1,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ClusterSlotStatsOrderBy_Call) Return(clusterSlotStatsCmd *redis.ClusterSlotStatsCmd) *MockUniversalClient_ClusterSlotStatsOrderBy_Call {
+	_c.Call.Return(clusterSlotStatsCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ClusterSlotStatsOrderBy_Call) RunAndReturn(run func(ctx context.Context, a *redis.ClusterSlotStatsOrderByArgs) *redis.ClusterSlotStatsCmd) *MockUniversalClient_ClusterSlotStatsOrderBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -25976,6 +26940,160 @@ func (_c *MockUniversalClient_SAdd_Call) RunAndReturn(run func(ctx context.Conte
 	return _c
 }
 
+// SAddEX provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SAddEX(ctx context.Context, key string, members ...string) *redis.IntCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SAddEX")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SAddEX_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SAddEX'
+type MockUniversalClient_SAddEX_Call struct {
+	*mock.Call
+}
+
+// SAddEX is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SAddEX(ctx any, key any, members ...any) *MockUniversalClient_SAddEX_Call {
+	return &MockUniversalClient_SAddEX_Call{Call: _e.mock.On("SAddEX",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SAddEX_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockUniversalClient_SAddEX_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SAddEX_Call) Return(intCmd *redis.IntCmd) *MockUniversalClient_SAddEX_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SAddEX_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntCmd) *MockUniversalClient_SAddEX_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SAddEXWithArgs provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SAddEXWithArgs(ctx context.Context, key string, options *redis.SAddEXOptions, members ...string) *redis.IntCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, options, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, options)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SAddEXWithArgs")
+	}
+
+	var r0 *redis.IntCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, *redis.SAddEXOptions, ...string) *redis.IntCmd); ok {
+		r0 = returnFunc(ctx, key, options, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SAddEXWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SAddEXWithArgs'
+type MockUniversalClient_SAddEXWithArgs_Call struct {
+	*mock.Call
+}
+
+// SAddEXWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - options *redis.SAddEXOptions
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SAddEXWithArgs(ctx any, key any, options any, members ...any) *MockUniversalClient_SAddEXWithArgs_Call {
+	return &MockUniversalClient_SAddEXWithArgs_Call{Call: _e.mock.On("SAddEXWithArgs",
+		append([]any{ctx, key, options}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SAddEXWithArgs_Call) Run(run func(ctx context.Context, key string, options *redis.SAddEXOptions, members ...string)) *MockUniversalClient_SAddEXWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 *redis.SAddEXOptions
+		if args[2] != nil {
+			arg2 = args[2].(*redis.SAddEXOptions)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SAddEXWithArgs_Call) Return(intCmd *redis.IntCmd) *MockUniversalClient_SAddEXWithArgs_Call {
+	_c.Call.Return(intCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SAddEXWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, options *redis.SAddEXOptions, members ...string) *redis.IntCmd) *MockUniversalClient_SAddEXWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // SCard provides a mock function for the type MockUniversalClient
 func (_mock *MockUniversalClient) SCard(ctx context.Context, key string) *redis.IntCmd {
 	ret := _mock.Called(ctx, key)
@@ -26247,6 +27365,412 @@ func (_c *MockUniversalClient_SDiffStore_Call) Return(intCmd *redis.IntCmd) *Moc
 }
 
 func (_c *MockUniversalClient_SDiffStore_Call) RunAndReturn(run func(ctx context.Context, destination string, keys ...string) *redis.IntCmd) *MockUniversalClient_SDiffStore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpire provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SExpire(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpire")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SExpire_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpire'
+type MockUniversalClient_SExpire_Call struct {
+	*mock.Call
+}
+
+// SExpire is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SExpire(ctx any, key any, expiration any, members ...any) *MockUniversalClient_SExpire_Call {
+	return &MockUniversalClient_SExpire_Call{Call: _e.mock.On("SExpire",
+		append([]any{ctx, key, expiration}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SExpire_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, members ...string)) *MockUniversalClient_SExpire_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpire_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SExpire_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpire_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SExpire_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireAt provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SExpireAt(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireAt")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SExpireAt_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireAt'
+type MockUniversalClient_SExpireAt_Call struct {
+	*mock.Call
+}
+
+// SExpireAt is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SExpireAt(ctx any, key any, tm any, members ...any) *MockUniversalClient_SExpireAt_Call {
+	return &MockUniversalClient_SExpireAt_Call{Call: _e.mock.On("SExpireAt",
+		append([]any{ctx, key, tm}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SExpireAt_Call) Run(run func(ctx context.Context, key string, tm time.Time, members ...string)) *MockUniversalClient_SExpireAt_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireAt_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SExpireAt_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireAt_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SExpireAt_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireAtWithArgs provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SExpireAtWithArgs(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireAtWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SExpireAtWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireAtWithArgs'
+type MockUniversalClient_SExpireAtWithArgs_Call struct {
+	*mock.Call
+}
+
+// SExpireAtWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SExpireAtWithArgs(ctx any, key any, tm any, condition any, members ...any) *MockUniversalClient_SExpireAtWithArgs_Call {
+	return &MockUniversalClient_SExpireAtWithArgs_Call{Call: _e.mock.On("SExpireAtWithArgs",
+		append([]any{ctx, key, tm, condition}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SExpireAtWithArgs_Call) Run(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string)) *MockUniversalClient_SExpireAtWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireAtWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SExpireAtWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireAtWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SExpireAtWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireTime provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SExpireTime(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireTime")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SExpireTime_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireTime'
+type MockUniversalClient_SExpireTime_Call struct {
+	*mock.Call
+}
+
+// SExpireTime is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SExpireTime(ctx any, key any, members ...any) *MockUniversalClient_SExpireTime_Call {
+	return &MockUniversalClient_SExpireTime_Call{Call: _e.mock.On("SExpireTime",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SExpireTime_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockUniversalClient_SExpireTime_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireTime_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SExpireTime_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireTime_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SExpireTime_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SExpireWithArgs provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SExpireWithArgs(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SExpireWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SExpireWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SExpireWithArgs'
+type MockUniversalClient_SExpireWithArgs_Call struct {
+	*mock.Call
+}
+
+// SExpireWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SExpireWithArgs(ctx any, key any, expiration any, condition any, members ...any) *MockUniversalClient_SExpireWithArgs_Call {
+	return &MockUniversalClient_SExpireWithArgs_Call{Call: _e.mock.On("SExpireWithArgs",
+		append([]any{ctx, key, expiration, condition}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SExpireWithArgs_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string)) *MockUniversalClient_SExpireWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SExpireWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SExpireWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SExpireWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -26795,6 +28319,560 @@ func (_c *MockUniversalClient_SMove_Call) RunAndReturn(run func(ctx context.Cont
 	return _c
 }
 
+// SPExpire provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPExpire(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpire")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPExpire_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpire'
+type MockUniversalClient_SPExpire_Call struct {
+	*mock.Call
+}
+
+// SPExpire is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPExpire(ctx any, key any, expiration any, members ...any) *MockUniversalClient_SPExpire_Call {
+	return &MockUniversalClient_SPExpire_Call{Call: _e.mock.On("SPExpire",
+		append([]any{ctx, key, expiration}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPExpire_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, members ...string)) *MockUniversalClient_SPExpire_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpire_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPExpire_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpire_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPExpire_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireAt provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPExpireAt(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireAt")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPExpireAt_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireAt'
+type MockUniversalClient_SPExpireAt_Call struct {
+	*mock.Call
+}
+
+// SPExpireAt is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPExpireAt(ctx any, key any, tm any, members ...any) *MockUniversalClient_SPExpireAt_Call {
+	return &MockUniversalClient_SPExpireAt_Call{Call: _e.mock.On("SPExpireAt",
+		append([]any{ctx, key, tm}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPExpireAt_Call) Run(run func(ctx context.Context, key string, tm time.Time, members ...string)) *MockUniversalClient_SPExpireAt_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireAt_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPExpireAt_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireAt_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPExpireAt_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireAtWithArgs provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPExpireAtWithArgs(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, tm, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, tm, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireAtWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Time, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, tm, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPExpireAtWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireAtWithArgs'
+type MockUniversalClient_SPExpireAtWithArgs_Call struct {
+	*mock.Call
+}
+
+// SPExpireAtWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - tm time.Time
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPExpireAtWithArgs(ctx any, key any, tm any, condition any, members ...any) *MockUniversalClient_SPExpireAtWithArgs_Call {
+	return &MockUniversalClient_SPExpireAtWithArgs_Call{Call: _e.mock.On("SPExpireAtWithArgs",
+		append([]any{ctx, key, tm, condition}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPExpireAtWithArgs_Call) Run(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string)) *MockUniversalClient_SPExpireAtWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Time
+		if args[2] != nil {
+			arg2 = args[2].(time.Time)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireAtWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPExpireAtWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireAtWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, tm time.Time, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPExpireAtWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireTime provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPExpireTime(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireTime")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPExpireTime_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireTime'
+type MockUniversalClient_SPExpireTime_Call struct {
+	*mock.Call
+}
+
+// SPExpireTime is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPExpireTime(ctx any, key any, members ...any) *MockUniversalClient_SPExpireTime_Call {
+	return &MockUniversalClient_SPExpireTime_Call{Call: _e.mock.On("SPExpireTime",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPExpireTime_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockUniversalClient_SPExpireTime_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireTime_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPExpireTime_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireTime_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPExpireTime_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPExpireWithArgs provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPExpireWithArgs(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, expiration, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key, expiration, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPExpireWithArgs")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, time.Duration, redis.SExpireCondition, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, expiration, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPExpireWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPExpireWithArgs'
+type MockUniversalClient_SPExpireWithArgs_Call struct {
+	*mock.Call
+}
+
+// SPExpireWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - expiration time.Duration
+//   - condition redis.SExpireCondition
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPExpireWithArgs(ctx any, key any, expiration any, condition any, members ...any) *MockUniversalClient_SPExpireWithArgs_Call {
+	return &MockUniversalClient_SPExpireWithArgs_Call{Call: _e.mock.On("SPExpireWithArgs",
+		append([]any{ctx, key, expiration, condition}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPExpireWithArgs_Call) Run(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string)) *MockUniversalClient_SPExpireWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 time.Duration
+		if args[2] != nil {
+			arg2 = args[2].(time.Duration)
+		}
+		var arg3 redis.SExpireCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.SExpireCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireWithArgs_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPExpireWithArgs_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPExpireWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, expiration time.Duration, condition redis.SExpireCondition, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPExpireWithArgs_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPTTL provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPTTL(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPTTL")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPTTL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPTTL'
+type MockUniversalClient_SPTTL_Call struct {
+	*mock.Call
+}
+
+// SPTTL is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPTTL(ctx any, key any, members ...any) *MockUniversalClient_SPTTL_Call {
+	return &MockUniversalClient_SPTTL_Call{Call: _e.mock.On("SPTTL",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPTTL_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockUniversalClient_SPTTL_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPTTL_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPTTL_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPTTL_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPTTL_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// SPersist provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) SPersist(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for SPersist")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_SPersist_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'SPersist'
+type MockUniversalClient_SPersist_Call struct {
+	*mock.Call
+}
+
+// SPersist is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) SPersist(ctx any, key any, members ...any) *MockUniversalClient_SPersist_Call {
+	return &MockUniversalClient_SPersist_Call{Call: _e.mock.On("SPersist",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockUniversalClient_SPersist_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockUniversalClient_SPersist_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_SPersist_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_SPersist_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_SPersist_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockUniversalClient_SPersist_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // SPop provides a mock function for the type MockUniversalClient
 func (_mock *MockUniversalClient) SPop(ctx context.Context, key string) *redis.StringCmd {
 	ret := _mock.Called(ctx, key)
@@ -27323,6 +29401,80 @@ func (_c *MockUniversalClient_SSubscribe_Call) Return(pubSub *redis.PubSub) *Moc
 }
 
 func (_c *MockUniversalClient_SSubscribe_Call) RunAndReturn(run func(ctx context.Context, channels ...string) *redis.PubSub) *MockUniversalClient_SSubscribe_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// STTL provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) STTL(ctx context.Context, key string, members ...string) *redis.IntSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, key, members)
+	} else {
+		tmpRet = _mock.Called(ctx, key)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for STTL")
+	}
+
+	var r0 *redis.IntSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, ...string) *redis.IntSliceCmd); ok {
+		r0 = returnFunc(ctx, key, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.IntSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_STTL_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'STTL'
+type MockUniversalClient_STTL_Call struct {
+	*mock.Call
+}
+
+// STTL is a helper method to define mock.On call
+//   - ctx context.Context
+//   - key string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) STTL(ctx any, key any, members ...any) *MockUniversalClient_STTL_Call {
+	return &MockUniversalClient_STTL_Call{Call: _e.mock.On("STTL",
+		append([]any{ctx, key}, members...)...)}
+}
+
+func (_c *MockUniversalClient_STTL_Call) Run(run func(ctx context.Context, key string, members ...string)) *MockUniversalClient_STTL_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 []string
+		var variadicArgs []string
+		if len(args) > 2 {
+			variadicArgs = args[2].([]string)
+		}
+		arg2 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_STTL_Call) Return(intSliceCmd *redis.IntSliceCmd) *MockUniversalClient_STTL_Call {
+	_c.Call.Return(intSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_STTL_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.IntSliceCmd) *MockUniversalClient_STTL_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -31464,8 +33616,8 @@ func (_c *MockUniversalClient_TSCreateWithArgs_Call) RunAndReturn(run func(ctx c
 }
 
 // TSDecrBy provides a mock function for the type MockUniversalClient
-func (_mock *MockUniversalClient) TSDecrBy(ctx context.Context, Key string, timestamp float64) *redis.IntCmd {
-	ret := _mock.Called(ctx, Key, timestamp)
+func (_mock *MockUniversalClient) TSDecrBy(ctx context.Context, Key string, value float64) *redis.IntCmd {
+	ret := _mock.Called(ctx, Key, value)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSDecrBy")
@@ -31473,7 +33625,7 @@ func (_mock *MockUniversalClient) TSDecrBy(ctx context.Context, Key string, time
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, Key, timestamp)
+		r0 = returnFunc(ctx, Key, value)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -31490,12 +33642,12 @@ type MockUniversalClient_TSDecrBy_Call struct {
 // TSDecrBy is a helper method to define mock.On call
 //   - ctx context.Context
 //   - Key string
-//   - timestamp float64
-func (_e *MockUniversalClient_Expecter) TSDecrBy(ctx any, Key any, timestamp any) *MockUniversalClient_TSDecrBy_Call {
-	return &MockUniversalClient_TSDecrBy_Call{Call: _e.mock.On("TSDecrBy", ctx, Key, timestamp)}
+//   - value float64
+func (_e *MockUniversalClient_Expecter) TSDecrBy(ctx any, Key any, value any) *MockUniversalClient_TSDecrBy_Call {
+	return &MockUniversalClient_TSDecrBy_Call{Call: _e.mock.On("TSDecrBy", ctx, Key, value)}
 }
 
-func (_c *MockUniversalClient_TSDecrBy_Call) Run(run func(ctx context.Context, Key string, timestamp float64)) *MockUniversalClient_TSDecrBy_Call {
+func (_c *MockUniversalClient_TSDecrBy_Call) Run(run func(ctx context.Context, Key string, value float64)) *MockUniversalClient_TSDecrBy_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -31523,14 +33675,14 @@ func (_c *MockUniversalClient_TSDecrBy_Call) Return(intCmd *redis.IntCmd) *MockU
 	return _c
 }
 
-func (_c *MockUniversalClient_TSDecrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, timestamp float64) *redis.IntCmd) *MockUniversalClient_TSDecrBy_Call {
+func (_c *MockUniversalClient_TSDecrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, value float64) *redis.IntCmd) *MockUniversalClient_TSDecrBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // TSDecrByWithArgs provides a mock function for the type MockUniversalClient
-func (_mock *MockUniversalClient) TSDecrByWithArgs(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
-	ret := _mock.Called(ctx, key, timestamp, options)
+func (_mock *MockUniversalClient) TSDecrByWithArgs(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, value, options)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSDecrByWithArgs")
@@ -31538,7 +33690,7 @@ func (_mock *MockUniversalClient) TSDecrByWithArgs(ctx context.Context, key stri
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64, *redis.TSIncrDecrOptions) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, key, timestamp, options)
+		r0 = returnFunc(ctx, key, value, options)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -31555,13 +33707,13 @@ type MockUniversalClient_TSDecrByWithArgs_Call struct {
 // TSDecrByWithArgs is a helper method to define mock.On call
 //   - ctx context.Context
 //   - key string
-//   - timestamp float64
+//   - value float64
 //   - options *redis.TSIncrDecrOptions
-func (_e *MockUniversalClient_Expecter) TSDecrByWithArgs(ctx any, key any, timestamp any, options any) *MockUniversalClient_TSDecrByWithArgs_Call {
-	return &MockUniversalClient_TSDecrByWithArgs_Call{Call: _e.mock.On("TSDecrByWithArgs", ctx, key, timestamp, options)}
+func (_e *MockUniversalClient_Expecter) TSDecrByWithArgs(ctx any, key any, value any, options any) *MockUniversalClient_TSDecrByWithArgs_Call {
+	return &MockUniversalClient_TSDecrByWithArgs_Call{Call: _e.mock.On("TSDecrByWithArgs", ctx, key, value, options)}
 }
 
-func (_c *MockUniversalClient_TSDecrByWithArgs_Call) Run(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions)) *MockUniversalClient_TSDecrByWithArgs_Call {
+func (_c *MockUniversalClient_TSDecrByWithArgs_Call) Run(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions)) *MockUniversalClient_TSDecrByWithArgs_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -31594,7 +33746,7 @@ func (_c *MockUniversalClient_TSDecrByWithArgs_Call) Return(intCmd *redis.IntCmd
 	return _c
 }
 
-func (_c *MockUniversalClient_TSDecrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockUniversalClient_TSDecrByWithArgs_Call {
+func (_c *MockUniversalClient_TSDecrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockUniversalClient_TSDecrByWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -31860,8 +34012,8 @@ func (_c *MockUniversalClient_TSGetWithArgs_Call) RunAndReturn(run func(ctx cont
 }
 
 // TSIncrBy provides a mock function for the type MockUniversalClient
-func (_mock *MockUniversalClient) TSIncrBy(ctx context.Context, Key string, timestamp float64) *redis.IntCmd {
-	ret := _mock.Called(ctx, Key, timestamp)
+func (_mock *MockUniversalClient) TSIncrBy(ctx context.Context, Key string, value float64) *redis.IntCmd {
+	ret := _mock.Called(ctx, Key, value)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSIncrBy")
@@ -31869,7 +34021,7 @@ func (_mock *MockUniversalClient) TSIncrBy(ctx context.Context, Key string, time
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, Key, timestamp)
+		r0 = returnFunc(ctx, Key, value)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -31886,12 +34038,12 @@ type MockUniversalClient_TSIncrBy_Call struct {
 // TSIncrBy is a helper method to define mock.On call
 //   - ctx context.Context
 //   - Key string
-//   - timestamp float64
-func (_e *MockUniversalClient_Expecter) TSIncrBy(ctx any, Key any, timestamp any) *MockUniversalClient_TSIncrBy_Call {
-	return &MockUniversalClient_TSIncrBy_Call{Call: _e.mock.On("TSIncrBy", ctx, Key, timestamp)}
+//   - value float64
+func (_e *MockUniversalClient_Expecter) TSIncrBy(ctx any, Key any, value any) *MockUniversalClient_TSIncrBy_Call {
+	return &MockUniversalClient_TSIncrBy_Call{Call: _e.mock.On("TSIncrBy", ctx, Key, value)}
 }
 
-func (_c *MockUniversalClient_TSIncrBy_Call) Run(run func(ctx context.Context, Key string, timestamp float64)) *MockUniversalClient_TSIncrBy_Call {
+func (_c *MockUniversalClient_TSIncrBy_Call) Run(run func(ctx context.Context, Key string, value float64)) *MockUniversalClient_TSIncrBy_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -31919,14 +34071,14 @@ func (_c *MockUniversalClient_TSIncrBy_Call) Return(intCmd *redis.IntCmd) *MockU
 	return _c
 }
 
-func (_c *MockUniversalClient_TSIncrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, timestamp float64) *redis.IntCmd) *MockUniversalClient_TSIncrBy_Call {
+func (_c *MockUniversalClient_TSIncrBy_Call) RunAndReturn(run func(ctx context.Context, Key string, value float64) *redis.IntCmd) *MockUniversalClient_TSIncrBy_Call {
 	_c.Call.Return(run)
 	return _c
 }
 
 // TSIncrByWithArgs provides a mock function for the type MockUniversalClient
-func (_mock *MockUniversalClient) TSIncrByWithArgs(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
-	ret := _mock.Called(ctx, key, timestamp, options)
+func (_mock *MockUniversalClient) TSIncrByWithArgs(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd {
+	ret := _mock.Called(ctx, key, value, options)
 
 	if len(ret) == 0 {
 		panic("no return value specified for TSIncrByWithArgs")
@@ -31934,7 +34086,7 @@ func (_mock *MockUniversalClient) TSIncrByWithArgs(ctx context.Context, key stri
 
 	var r0 *redis.IntCmd
 	if returnFunc, ok := ret.Get(0).(func(context.Context, string, float64, *redis.TSIncrDecrOptions) *redis.IntCmd); ok {
-		r0 = returnFunc(ctx, key, timestamp, options)
+		r0 = returnFunc(ctx, key, value, options)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*redis.IntCmd)
@@ -31951,13 +34103,13 @@ type MockUniversalClient_TSIncrByWithArgs_Call struct {
 // TSIncrByWithArgs is a helper method to define mock.On call
 //   - ctx context.Context
 //   - key string
-//   - timestamp float64
+//   - value float64
 //   - options *redis.TSIncrDecrOptions
-func (_e *MockUniversalClient_Expecter) TSIncrByWithArgs(ctx any, key any, timestamp any, options any) *MockUniversalClient_TSIncrByWithArgs_Call {
-	return &MockUniversalClient_TSIncrByWithArgs_Call{Call: _e.mock.On("TSIncrByWithArgs", ctx, key, timestamp, options)}
+func (_e *MockUniversalClient_Expecter) TSIncrByWithArgs(ctx any, key any, value any, options any) *MockUniversalClient_TSIncrByWithArgs_Call {
+	return &MockUniversalClient_TSIncrByWithArgs_Call{Call: _e.mock.On("TSIncrByWithArgs", ctx, key, value, options)}
 }
 
-func (_c *MockUniversalClient_TSIncrByWithArgs_Call) Run(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions)) *MockUniversalClient_TSIncrByWithArgs_Call {
+func (_c *MockUniversalClient_TSIncrByWithArgs_Call) Run(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions)) *MockUniversalClient_TSIncrByWithArgs_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
@@ -31990,7 +34142,7 @@ func (_c *MockUniversalClient_TSIncrByWithArgs_Call) Return(intCmd *redis.IntCmd
 	return _c
 }
 
-func (_c *MockUniversalClient_TSIncrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, timestamp float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockUniversalClient_TSIncrByWithArgs_Call {
+func (_c *MockUniversalClient_TSIncrByWithArgs_Call) RunAndReturn(run func(ctx context.Context, key string, value float64, options *redis.TSIncrDecrOptions) *redis.IntCmd) *MockUniversalClient_TSIncrByWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }
@@ -40177,6 +42329,480 @@ func (_c *MockUniversalClient_ZMScore_Call) Return(floatSliceCmd *redis.FloatSli
 }
 
 func (_c *MockUniversalClient_ZMScore_Call) RunAndReturn(run func(ctx context.Context, key string, members ...string) *redis.FloatSliceCmd) *MockUniversalClient_ZMScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMove provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ZMove(ctx context.Context, source string, destination string, end string) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMove")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ZMove_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMove'
+type MockUniversalClient_ZMove_Call struct {
+	*mock.Call
+}
+
+// ZMove is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+func (_e *MockUniversalClient_Expecter) ZMove(ctx any, source any, destination any, end any) *MockUniversalClient_ZMove_Call {
+	return &MockUniversalClient_ZMove_Call{Call: _e.mock.On("ZMove", ctx, source, destination, end)}
+}
+
+func (_c *MockUniversalClient_ZMove_Call) Run(run func(ctx context.Context, source string, destination string, end string)) *MockUniversalClient_ZMove_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMove_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_ZMove_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMove_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string) *redis.ZSliceCmd) *MockUniversalClient_ZMove_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveByScore provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ZMoveByScore(ctx context.Context, source string, destination string, min string, max string) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, min, max)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveByScore")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, min, max)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ZMoveByScore_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveByScore'
+type MockUniversalClient_ZMoveByScore_Call struct {
+	*mock.Call
+}
+
+// ZMoveByScore is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - min string
+//   - max string
+func (_e *MockUniversalClient_Expecter) ZMoveByScore(ctx any, source any, destination any, min any, max any) *MockUniversalClient_ZMoveByScore_Call {
+	return &MockUniversalClient_ZMoveByScore_Call{Call: _e.mock.On("ZMoveByScore", ctx, source, destination, min, max)}
+}
+
+func (_c *MockUniversalClient_ZMoveByScore_Call) Run(run func(ctx context.Context, source string, destination string, min string, max string)) *MockUniversalClient_ZMoveByScore_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 string
+		if args[4] != nil {
+			arg4 = args[4].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveByScore_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_ZMoveByScore_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveByScore_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, min string, max string) *redis.ZSliceCmd) *MockUniversalClient_ZMoveByScore_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveByScoreCount provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ZMoveByScoreCount(ctx context.Context, source string, destination string, min string, max string, count int64) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, min, max, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveByScoreCount")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, string, int64) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, min, max, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ZMoveByScoreCount_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveByScoreCount'
+type MockUniversalClient_ZMoveByScoreCount_Call struct {
+	*mock.Call
+}
+
+// ZMoveByScoreCount is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - min string
+//   - max string
+//   - count int64
+func (_e *MockUniversalClient_Expecter) ZMoveByScoreCount(ctx any, source any, destination any, min any, max any, count any) *MockUniversalClient_ZMoveByScoreCount_Call {
+	return &MockUniversalClient_ZMoveByScoreCount_Call{Call: _e.mock.On("ZMoveByScoreCount", ctx, source, destination, min, max, count)}
+}
+
+func (_c *MockUniversalClient_ZMoveByScoreCount_Call) Run(run func(ctx context.Context, source string, destination string, min string, max string, count int64)) *MockUniversalClient_ZMoveByScoreCount_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 string
+		if args[4] != nil {
+			arg4 = args[4].(string)
+		}
+		var arg5 int64
+		if args[5] != nil {
+			arg5 = args[5].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+			arg5,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveByScoreCount_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_ZMoveByScoreCount_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveByScoreCount_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, min string, max string, count int64) *redis.ZSliceCmd) *MockUniversalClient_ZMoveByScoreCount_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveCount provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ZMoveCount(ctx context.Context, source string, destination string, end string, count int64) *redis.ZSliceCmd {
+	ret := _mock.Called(ctx, source, destination, end, count)
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveCount")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string, int64) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, end, count)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ZMoveCount_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveCount'
+type MockUniversalClient_ZMoveCount_Call struct {
+	*mock.Call
+}
+
+// ZMoveCount is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - end string
+//   - count int64
+func (_e *MockUniversalClient_Expecter) ZMoveCount(ctx any, source any, destination any, end any, count any) *MockUniversalClient_ZMoveCount_Call {
+	return &MockUniversalClient_ZMoveCount_Call{Call: _e.mock.On("ZMoveCount", ctx, source, destination, end, count)}
+}
+
+func (_c *MockUniversalClient_ZMoveCount_Call) Run(run func(ctx context.Context, source string, destination string, end string, count int64)) *MockUniversalClient_ZMoveCount_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		var arg4 int64
+		if args[4] != nil {
+			arg4 = args[4].(int64)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveCount_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_ZMoveCount_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveCount_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, end string, count int64) *redis.ZSliceCmd) *MockUniversalClient_ZMoveCount_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveMember provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ZMoveMember(ctx context.Context, source string, destination string, members ...string) *redis.ZSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, source, destination, members)
+	} else {
+		tmpRet = _mock.Called(ctx, source, destination)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveMember")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, ...string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ZMoveMember_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveMember'
+type MockUniversalClient_ZMoveMember_Call struct {
+	*mock.Call
+}
+
+// ZMoveMember is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) ZMoveMember(ctx any, source any, destination any, members ...any) *MockUniversalClient_ZMoveMember_Call {
+	return &MockUniversalClient_ZMoveMember_Call{Call: _e.mock.On("ZMoveMember",
+		append([]any{ctx, source, destination}, members...)...)}
+}
+
+func (_c *MockUniversalClient_ZMoveMember_Call) Run(run func(ctx context.Context, source string, destination string, members ...string)) *MockUniversalClient_ZMoveMember_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 []string
+		var variadicArgs []string
+		if len(args) > 3 {
+			variadicArgs = args[3].([]string)
+		}
+		arg3 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveMember_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_ZMoveMember_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveMember_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, members ...string) *redis.ZSliceCmd) *MockUniversalClient_ZMoveMember_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
+// ZMoveMemberWithArgs provides a mock function for the type MockUniversalClient
+func (_mock *MockUniversalClient) ZMoveMemberWithArgs(ctx context.Context, source string, destination string, condition redis.ZMoveMemberCondition, members ...string) *redis.ZSliceCmd {
+	var tmpRet mock.Arguments
+	if len(members) > 0 {
+		tmpRet = _mock.Called(ctx, source, destination, condition, members)
+	} else {
+		tmpRet = _mock.Called(ctx, source, destination, condition)
+	}
+	ret := tmpRet
+
+	if len(ret) == 0 {
+		panic("no return value specified for ZMoveMemberWithArgs")
+	}
+
+	var r0 *redis.ZSliceCmd
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, redis.ZMoveMemberCondition, ...string) *redis.ZSliceCmd); ok {
+		r0 = returnFunc(ctx, source, destination, condition, members...)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*redis.ZSliceCmd)
+		}
+	}
+	return r0
+}
+
+// MockUniversalClient_ZMoveMemberWithArgs_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'ZMoveMemberWithArgs'
+type MockUniversalClient_ZMoveMemberWithArgs_Call struct {
+	*mock.Call
+}
+
+// ZMoveMemberWithArgs is a helper method to define mock.On call
+//   - ctx context.Context
+//   - source string
+//   - destination string
+//   - condition redis.ZMoveMemberCondition
+//   - members ...string
+func (_e *MockUniversalClient_Expecter) ZMoveMemberWithArgs(ctx any, source any, destination any, condition any, members ...any) *MockUniversalClient_ZMoveMemberWithArgs_Call {
+	return &MockUniversalClient_ZMoveMemberWithArgs_Call{Call: _e.mock.On("ZMoveMemberWithArgs",
+		append([]any{ctx, source, destination, condition}, members...)...)}
+}
+
+func (_c *MockUniversalClient_ZMoveMemberWithArgs_Call) Run(run func(ctx context.Context, source string, destination string, condition redis.ZMoveMemberCondition, members ...string)) *MockUniversalClient_ZMoveMemberWithArgs_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 redis.ZMoveMemberCondition
+		if args[3] != nil {
+			arg3 = args[3].(redis.ZMoveMemberCondition)
+		}
+		var arg4 []string
+		var variadicArgs []string
+		if len(args) > 4 {
+			variadicArgs = args[4].([]string)
+		}
+		arg4 = variadicArgs
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+			arg4...,
+		)
+	})
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveMemberWithArgs_Call) Return(zSliceCmd *redis.ZSliceCmd) *MockUniversalClient_ZMoveMemberWithArgs_Call {
+	_c.Call.Return(zSliceCmd)
+	return _c
+}
+
+func (_c *MockUniversalClient_ZMoveMemberWithArgs_Call) RunAndReturn(run func(ctx context.Context, source string, destination string, condition redis.ZMoveMemberCondition, members ...string) *redis.ZSliceCmd) *MockUniversalClient_ZMoveMemberWithArgs_Call {
 	_c.Call.Return(run)
 	return _c
 }

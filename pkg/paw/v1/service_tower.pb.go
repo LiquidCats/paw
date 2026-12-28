@@ -25,6 +25,14 @@ const (
 
 type Vote struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ActivityId    string                 `protobuf:"bytes,2,opt,name=activity_id,json=activityId,proto3" json:"activity_id,omitempty"`
+	UserId        string                 `protobuf:"bytes,3,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
+	Choice        v1.VoteSelection       `protobuf:"varint,4,opt,name=choice,proto3,enum=paw.v1.common.v1.VoteSelection" json:"choice,omitempty"`
+	Message       string                 `protobuf:"bytes,5,opt,name=message,proto3" json:"message,omitempty"`
+	PublicKey     string                 `protobuf:"bytes,6,opt,name=public_key,json=publicKey,proto3" json:"public_key,omitempty"`
+	Signature     string                 `protobuf:"bytes,7,opt,name=signature,proto3" json:"signature,omitempty"`
+	Scheme        string                 `protobuf:"bytes,8,opt,name=scheme,proto3" json:"scheme,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -57,6 +65,62 @@ func (x *Vote) ProtoReflect() protoreflect.Message {
 // Deprecated: Use Vote.ProtoReflect.Descriptor instead.
 func (*Vote) Descriptor() ([]byte, []int) {
 	return file_paw_v1_service_tower_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *Vote) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *Vote) GetActivityId() string {
+	if x != nil {
+		return x.ActivityId
+	}
+	return ""
+}
+
+func (x *Vote) GetUserId() string {
+	if x != nil {
+		return x.UserId
+	}
+	return ""
+}
+
+func (x *Vote) GetChoice() v1.VoteSelection {
+	if x != nil {
+		return x.Choice
+	}
+	return v1.VoteSelection(0)
+}
+
+func (x *Vote) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *Vote) GetPublicKey() string {
+	if x != nil {
+		return x.PublicKey
+	}
+	return ""
+}
+
+func (x *Vote) GetSignature() string {
+	if x != nil {
+		return x.Signature
+	}
+	return ""
+}
+
+func (x *Vote) GetScheme() string {
+	if x != nil {
+		return x.Scheme
+	}
+	return ""
 }
 
 type ActivityResponse struct {
@@ -250,8 +314,18 @@ var File_paw_v1_service_tower_proto protoreflect.FileDescriptor
 
 const file_paw_v1_service_tower_proto_rawDesc = "" +
 	"\n" +
-	"\x1apaw/v1/service_tower.proto\x12\x06paw.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fpaw/v1/common/v1/activity.proto\x1a\x1epaw/v1/common/v1/failure.proto\x1a\x1dpaw/v1/common/v1/params.proto\x1a\x1fpaw/v1/common/v1/requests.proto\x1a\x1dpaw/v1/common/v1/result.proto\"\x06\n" +
-	"\x04Vote\"\xd8\x03\n" +
+	"\x1apaw/v1/service_tower.proto\x12\x06paw.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fpaw/v1/common/v1/activity.proto\x1a\x1epaw/v1/common/v1/failure.proto\x1a\x1dpaw/v1/common/v1/params.proto\x1a\x1fpaw/v1/common/v1/requests.proto\x1a\x1dpaw/v1/common/v1/result.proto\"\xf8\x01\n" +
+	"\x04Vote\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1f\n" +
+	"\vactivity_id\x18\x02 \x01(\tR\n" +
+	"activityId\x12\x17\n" +
+	"\auser_id\x18\x03 \x01(\tR\x06userId\x127\n" +
+	"\x06choice\x18\x04 \x01(\x0e2\x1f.paw.v1.common.v1.VoteSelectionR\x06choice\x12\x18\n" +
+	"\amessage\x18\x05 \x01(\tR\amessage\x12\x1d\n" +
+	"\n" +
+	"public_key\x18\x06 \x01(\tR\tpublicKey\x12\x1c\n" +
+	"\tsignature\x18\a \x01(\tR\tsignature\x12\x16\n" +
+	"\x06scheme\x18\b \x01(\tR\x06scheme\"\xd8\x03\n" +
 	"\x10ActivityResponse\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x19\n" +
 	"\btower_id\x18\x02 \x01(\tR\atowerId\x128\n" +
@@ -297,48 +371,50 @@ var file_paw_v1_service_tower_proto_goTypes = []any{
 	(*Vote)(nil),                        // 0: paw.v1.Vote
 	(*ActivityResponse)(nil),            // 1: paw.v1.ActivityResponse
 	(*ActivityFailure)(nil),             // 2: paw.v1.ActivityFailure
-	(v1.ActivityStatus)(0),              // 3: paw.v1.common.v1.ActivityStatus
-	(v1.ActivityType)(0),                // 4: paw.v1.common.v1.ActivityType
-	(*v1.Params)(nil),                   // 5: paw.v1.common.v1.Params
-	(*v1.Result)(nil),                   // 6: paw.v1.common.v1.Result
-	(v1.Outcome)(0),                     // 7: paw.v1.common.v1.Outcome
-	(*v1.ValidationFailure)(nil),        // 8: paw.v1.common.v1.ValidationFailure
-	(*v1.CreateTowerRequest)(nil),       // 9: paw.v1.common.v1.CreateTowerRequest
-	(*v1.UpdateAdminQuorumRequest)(nil), // 10: paw.v1.common.v1.UpdateAdminQuorumRequest
-	(*v1.CreatePolicyRequest)(nil),      // 11: paw.v1.common.v1.CreatePolicyRequest
-	(*v1.UpdatePolicyRequest)(nil),      // 12: paw.v1.common.v1.UpdatePolicyRequest
-	(*v1.DeletePolicyRequest)(nil),      // 13: paw.v1.common.v1.DeletePolicyRequest
-	(*v1.ApproveActivityRequest)(nil),   // 14: paw.v1.common.v1.ApproveActivityRequest
-	(*v1.RejectActivityRequest)(nil),    // 15: paw.v1.common.v1.RejectActivityRequest
+	(v1.VoteSelection)(0),               // 3: paw.v1.common.v1.VoteSelection
+	(v1.ActivityStatus)(0),              // 4: paw.v1.common.v1.ActivityStatus
+	(v1.ActivityType)(0),                // 5: paw.v1.common.v1.ActivityType
+	(*v1.Params)(nil),                   // 6: paw.v1.common.v1.Params
+	(*v1.Result)(nil),                   // 7: paw.v1.common.v1.Result
+	(v1.Outcome)(0),                     // 8: paw.v1.common.v1.Outcome
+	(*v1.ValidationFailure)(nil),        // 9: paw.v1.common.v1.ValidationFailure
+	(*v1.CreateTowerRequest)(nil),       // 10: paw.v1.common.v1.CreateTowerRequest
+	(*v1.UpdateAdminQuorumRequest)(nil), // 11: paw.v1.common.v1.UpdateAdminQuorumRequest
+	(*v1.CreatePolicyRequest)(nil),      // 12: paw.v1.common.v1.CreatePolicyRequest
+	(*v1.UpdatePolicyRequest)(nil),      // 13: paw.v1.common.v1.UpdatePolicyRequest
+	(*v1.DeletePolicyRequest)(nil),      // 14: paw.v1.common.v1.DeletePolicyRequest
+	(*v1.ApproveActivityRequest)(nil),   // 15: paw.v1.common.v1.ApproveActivityRequest
+	(*v1.RejectActivityRequest)(nil),    // 16: paw.v1.common.v1.RejectActivityRequest
 }
 var file_paw_v1_service_tower_proto_depIdxs = []int32{
-	3,  // 0: paw.v1.ActivityResponse.status:type_name -> paw.v1.common.v1.ActivityStatus
-	4,  // 1: paw.v1.ActivityResponse.type:type_name -> paw.v1.common.v1.ActivityType
-	5,  // 2: paw.v1.ActivityResponse.parameters:type_name -> paw.v1.common.v1.Params
-	6,  // 3: paw.v1.ActivityResponse.result:type_name -> paw.v1.common.v1.Result
-	0,  // 4: paw.v1.ActivityResponse.votes:type_name -> paw.v1.Vote
-	2,  // 5: paw.v1.ActivityResponse.failure:type_name -> paw.v1.ActivityFailure
-	7,  // 6: paw.v1.ActivityFailure.outcome:type_name -> paw.v1.common.v1.Outcome
-	8,  // 7: paw.v1.ActivityFailure.validation_failures:type_name -> paw.v1.common.v1.ValidationFailure
-	9,  // 8: paw.v1.TowerService.CreateTower:input_type -> paw.v1.common.v1.CreateTowerRequest
-	10, // 9: paw.v1.TowerService.UpdateAdminQuorum:input_type -> paw.v1.common.v1.UpdateAdminQuorumRequest
-	11, // 10: paw.v1.TowerService.CreatePolicy:input_type -> paw.v1.common.v1.CreatePolicyRequest
-	12, // 11: paw.v1.TowerService.UpdatePolicy:input_type -> paw.v1.common.v1.UpdatePolicyRequest
-	13, // 12: paw.v1.TowerService.DeletePolicy:input_type -> paw.v1.common.v1.DeletePolicyRequest
-	14, // 13: paw.v1.TowerService.ApproveActivity:input_type -> paw.v1.common.v1.ApproveActivityRequest
-	15, // 14: paw.v1.TowerService.RejectActivity:input_type -> paw.v1.common.v1.RejectActivityRequest
-	1,  // 15: paw.v1.TowerService.CreateTower:output_type -> paw.v1.ActivityResponse
-	1,  // 16: paw.v1.TowerService.UpdateAdminQuorum:output_type -> paw.v1.ActivityResponse
-	1,  // 17: paw.v1.TowerService.CreatePolicy:output_type -> paw.v1.ActivityResponse
-	1,  // 18: paw.v1.TowerService.UpdatePolicy:output_type -> paw.v1.ActivityResponse
-	1,  // 19: paw.v1.TowerService.DeletePolicy:output_type -> paw.v1.ActivityResponse
-	1,  // 20: paw.v1.TowerService.ApproveActivity:output_type -> paw.v1.ActivityResponse
-	1,  // 21: paw.v1.TowerService.RejectActivity:output_type -> paw.v1.ActivityResponse
-	15, // [15:22] is the sub-list for method output_type
-	8,  // [8:15] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	3,  // 0: paw.v1.Vote.choice:type_name -> paw.v1.common.v1.VoteSelection
+	4,  // 1: paw.v1.ActivityResponse.status:type_name -> paw.v1.common.v1.ActivityStatus
+	5,  // 2: paw.v1.ActivityResponse.type:type_name -> paw.v1.common.v1.ActivityType
+	6,  // 3: paw.v1.ActivityResponse.parameters:type_name -> paw.v1.common.v1.Params
+	7,  // 4: paw.v1.ActivityResponse.result:type_name -> paw.v1.common.v1.Result
+	0,  // 5: paw.v1.ActivityResponse.votes:type_name -> paw.v1.Vote
+	2,  // 6: paw.v1.ActivityResponse.failure:type_name -> paw.v1.ActivityFailure
+	8,  // 7: paw.v1.ActivityFailure.outcome:type_name -> paw.v1.common.v1.Outcome
+	9,  // 8: paw.v1.ActivityFailure.validation_failures:type_name -> paw.v1.common.v1.ValidationFailure
+	10, // 9: paw.v1.TowerService.CreateTower:input_type -> paw.v1.common.v1.CreateTowerRequest
+	11, // 10: paw.v1.TowerService.UpdateAdminQuorum:input_type -> paw.v1.common.v1.UpdateAdminQuorumRequest
+	12, // 11: paw.v1.TowerService.CreatePolicy:input_type -> paw.v1.common.v1.CreatePolicyRequest
+	13, // 12: paw.v1.TowerService.UpdatePolicy:input_type -> paw.v1.common.v1.UpdatePolicyRequest
+	14, // 13: paw.v1.TowerService.DeletePolicy:input_type -> paw.v1.common.v1.DeletePolicyRequest
+	15, // 14: paw.v1.TowerService.ApproveActivity:input_type -> paw.v1.common.v1.ApproveActivityRequest
+	16, // 15: paw.v1.TowerService.RejectActivity:input_type -> paw.v1.common.v1.RejectActivityRequest
+	1,  // 16: paw.v1.TowerService.CreateTower:output_type -> paw.v1.ActivityResponse
+	1,  // 17: paw.v1.TowerService.UpdateAdminQuorum:output_type -> paw.v1.ActivityResponse
+	1,  // 18: paw.v1.TowerService.CreatePolicy:output_type -> paw.v1.ActivityResponse
+	1,  // 19: paw.v1.TowerService.UpdatePolicy:output_type -> paw.v1.ActivityResponse
+	1,  // 20: paw.v1.TowerService.DeletePolicy:output_type -> paw.v1.ActivityResponse
+	1,  // 21: paw.v1.TowerService.ApproveActivity:output_type -> paw.v1.ActivityResponse
+	1,  // 22: paw.v1.TowerService.RejectActivity:output_type -> paw.v1.ActivityResponse
+	16, // [16:23] is the sub-list for method output_type
+	9,  // [9:16] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_paw_v1_service_tower_proto_init() }

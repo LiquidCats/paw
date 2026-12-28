@@ -27,6 +27,7 @@ sql:
         package: "postgres"
         out: "internal/modules/tower/internal/adapter/inbound/data/postgres"
         sql_package: "pgx/v5"
+        emit_interface: true
         overrides:
           - db_type: "pg_catalog.numeric" # see note below re Postgres
             go_type: "github.com/shopspring/decimal.Decimal"

@@ -1,6 +1,6 @@
 swagger: "2.0"
 info:
-  title: paw/v1/common/v1/notarization.proto
+  title: paw/v1/common/v1/activity.proto
   version: version not set
 tags:
   - name: KeyringService
@@ -176,8 +176,6 @@ definitions:
         type: string
       challenge:
         type: string
-  pawV1Vote:
-    type: object
   protobufAny:
     type: object
     properties:
@@ -229,7 +227,7 @@ definitions:
         type: array
         items:
           type: object
-          $ref: '#/definitions/pawV1Vote'
+          $ref: '#/definitions/v1Vote'
       fingerprint:
         type: string
         description: 'hex(sha256(body)): idempotency key and APPROVE/REJECT target.'
@@ -471,3 +469,29 @@ definitions:
         description: Field path when applicable, e.g. "parameters.create_users_intent.users[0].api_keys[1].public_key".
       detail:
         type: string
+  v1Vote:
+    type: object
+    properties:
+      id:
+        type: string
+      activityId:
+        type: string
+      userId:
+        type: string
+      choice:
+        $ref: '#/definitions/v1VoteSelection'
+      message:
+        type: string
+      publicKey:
+        type: string
+      signature:
+        type: string
+      scheme:
+        type: string
+  v1VoteSelection:
+    type: string
+    enum:
+      - VOTE_SELECTION_UNSPECIFIED
+      - VOTE_SELECTION_APPROVED
+      - VOTE_SELECTION_REJECTED
+    default: VOTE_SELECTION_UNSPECIFIED

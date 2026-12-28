@@ -55,7 +55,16 @@ service TowerService {
     };
   }
 }
-message Vote {}
+message Vote {
+  string id = 1;
+  string activity_id = 2;
+  string user_id = 3;
+  common.v1.VoteSelection choice = 4;
+  string message = 5;
+  string public_key = 6;
+  string signature = 7;
+  string scheme = 8;
+}
 
 message ActivityResponse {
   string id = 1;

@@ -8,7 +8,7 @@ import (
 	"github.com/redis/go-redis/v9"
 
 	"github.com/LiquidCats/libraries/cfg"
-	"github.com/LiquidCats/libraries/db/postgres"
+	"github.com/LiquidCats/libraries/db/v3/postgres"
 	"github.com/LiquidCats/paw/internal/config"
 	"github.com/LiquidCats/paw/internal/kernel/ports"
 	"github.com/LiquidCats/paw/internal/modules/rater/bootstrap"

@@ -42,3 +42,9 @@ message StampedBody {
   bytes body = 1 [(buf.validate.field).bytes.min_len = 1];
   Stamp stamp = 2 [(buf.validate.field).required = true];
 }
+
+enum StampScheme {
+  STAMP_SCHEME_UNSPECIFIED = 0;
+  STAMP_SCHEME_API_KEY = 1;
+  STAMP_SCHEME_WEB_AUTHN = 2;
+}

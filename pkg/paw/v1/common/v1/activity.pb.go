@@ -299,94 +299,11 @@ func (Outcome) EnumDescriptor() ([]byte, []int) {
 	return file_paw_v1_common_v1_activity_proto_rawDescGZIP(), []int{4}
 }
 
-type Vote struct {
-	state     protoimpl.MessageState `protogen:"open.v1"`
-	Id        string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	UserId    string                 `protobuf:"bytes,2,opt,name=user_id,json=userId,proto3" json:"user_id,omitempty"`
-	Selection VoteSelection          `protobuf:"varint,3,opt,name=selection,proto3,enum=paw.v1.common.v1.VoteSelection" json:"selection,omitempty"`
-	// The stamped body that is the vote, passed as is to PolicyEngine.EvaluateActivity.votes.
-	Evidence      *StampedBody `protobuf:"bytes,4,opt,name=evidence,proto3" json:"evidence,omitempty"`
-	CreatedAtMs   int64        `protobuf:"varint,5,opt,name=created_at_ms,json=createdAtMs,proto3" json:"created_at_ms,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Vote) Reset() {
-	*x = Vote{}
-	mi := &file_paw_v1_common_v1_activity_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Vote) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Vote) ProtoMessage() {}
-
-func (x *Vote) ProtoReflect() protoreflect.Message {
-	mi := &file_paw_v1_common_v1_activity_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Vote.ProtoReflect.Descriptor instead.
-func (*Vote) Descriptor() ([]byte, []int) {
-	return file_paw_v1_common_v1_activity_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *Vote) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Vote) GetUserId() string {
-	if x != nil {
-		return x.UserId
-	}
-	return ""
-}
-
-func (x *Vote) GetSelection() VoteSelection {
-	if x != nil {
-		return x.Selection
-	}
-	return VoteSelection_VOTE_SELECTION_UNSPECIFIED
-}
-
-func (x *Vote) GetEvidence() *StampedBody {
-	if x != nil {
-		return x.Evidence
-	}
-	return nil
-}
-
-func (x *Vote) GetCreatedAtMs() int64 {
-	if x != nil {
-		return x.CreatedAtMs
-	}
-	return 0
-}
-
 var File_paw_v1_common_v1_activity_proto protoreflect.FileDescriptor
 
 const file_paw_v1_common_v1_activity_proto_rawDesc = "" +
 	"\n" +
-	"\x1fpaw/v1/common/v1/activity.proto\x12\x10paw.v1.common.v1\x1a#paw/v1/common/v1/notarization.proto\"\xcd\x01\n" +
-	"\x04Vote\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
-	"\auser_id\x18\x02 \x01(\tR\x06userId\x12=\n" +
-	"\tselection\x18\x03 \x01(\x0e2\x1f.paw.v1.common.v1.VoteSelectionR\tselection\x129\n" +
-	"\bevidence\x18\x04 \x01(\v2\x1d.paw.v1.common.v1.StampedBodyR\bevidence\x12\"\n" +
-	"\rcreated_at_ms\x18\x05 \x01(\x03R\vcreatedAtMs*t\n" +
+	"\x1fpaw/v1/common/v1/activity.proto\x12\x10paw.v1.common.v1*t\n" +
 	"\fActivityType\x12\x1d\n" +
 	"\x19ACTIVITY_TYPE_UNSPECIFIED\x10\x00\x12\x1e\n" +
 	"\x1aACTIVITY_TYPE_CREATE_TOWER\x10\x01\x12%\n" +
@@ -430,24 +347,19 @@ func file_paw_v1_common_v1_activity_proto_rawDescGZIP() []byte {
 }
 
 var file_paw_v1_common_v1_activity_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
-var file_paw_v1_common_v1_activity_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_paw_v1_common_v1_activity_proto_goTypes = []any{
 	(ActivityType)(0),   // 0: paw.v1.common.v1.ActivityType
 	(ActivityStatus)(0), // 1: paw.v1.common.v1.ActivityStatus
 	(VoteSelection)(0),  // 2: paw.v1.common.v1.VoteSelection
 	(Effect)(0),         // 3: paw.v1.common.v1.Effect
 	(Outcome)(0),        // 4: paw.v1.common.v1.Outcome
-	(*Vote)(nil),        // 5: paw.v1.common.v1.Vote
-	(*StampedBody)(nil), // 6: paw.v1.common.v1.StampedBody
 }
 var file_paw_v1_common_v1_activity_proto_depIdxs = []int32{
-	2, // 0: paw.v1.common.v1.Vote.selection:type_name -> paw.v1.common.v1.VoteSelection
-	6, // 1: paw.v1.common.v1.Vote.evidence:type_name -> paw.v1.common.v1.StampedBody
-	2, // [2:2] is the sub-list for method output_type
-	2, // [2:2] is the sub-list for method input_type
-	2, // [2:2] is the sub-list for extension type_name
-	2, // [2:2] is the sub-list for extension extendee
-	0, // [0:2] is the sub-list for field type_name
+	0, // [0:0] is the sub-list for method output_type
+	0, // [0:0] is the sub-list for method input_type
+	0, // [0:0] is the sub-list for extension type_name
+	0, // [0:0] is the sub-list for extension extendee
+	0, // [0:0] is the sub-list for field type_name
 }
 
 func init() { file_paw_v1_common_v1_activity_proto_init() }
@@ -455,21 +367,19 @@ func file_paw_v1_common_v1_activity_proto_init() {
 	if File_paw_v1_common_v1_activity_proto != nil {
 		return
 	}
-	file_paw_v1_common_v1_notarization_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_paw_v1_common_v1_activity_proto_rawDesc), len(file_paw_v1_common_v1_activity_proto_rawDesc)),
 			NumEnums:      5,
-			NumMessages:   1,
+			NumMessages:   0,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_paw_v1_common_v1_activity_proto_goTypes,
 		DependencyIndexes: file_paw_v1_common_v1_activity_proto_depIdxs,
 		EnumInfos:         file_paw_v1_common_v1_activity_proto_enumTypes,
-		MessageInfos:      file_paw_v1_common_v1_activity_proto_msgTypes,
 	}.Build()
 	File_paw_v1_common_v1_activity_proto = out.File
 	file_paw_v1_common_v1_activity_proto_goTypes = nil

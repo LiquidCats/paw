@@ -14,8 +14,7 @@ CREATE TABLE IF NOT EXISTS activities (
     params JSONB NOT NULL,
     result JSONB,
     failure JSONB,
-    notarization BYTEA,
-    submitted_at TIMESTAMPTZ(3) NOT NULL,
+    issueed_at TIMESTAMPTZ(3) NOT NULL,
     created_at TIMESTAMPTZ(3) NOT NULL DEFAULT NOW(),
     updated_at TIMESTAMPTZ(3) NOT NULL DEFAULT NOW()
 );

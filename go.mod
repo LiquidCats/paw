@@ -6,7 +6,7 @@ require (
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2
 	buf.build/go/protovalidate v1.4.1
 	github.com/LiquidCats/libraries/cfg v1.0.1
-	github.com/LiquidCats/libraries/db v1.0.2
+	github.com/LiquidCats/libraries/db/v3 v3.2.0
 	github.com/LiquidCats/libraries/graceful v1.0.4
 	github.com/go-playground/sensitive v0.0.1
 	github.com/grpc-ecosystem/grpc-gateway/v2 v2.35.0

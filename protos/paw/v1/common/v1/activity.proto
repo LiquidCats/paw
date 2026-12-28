@@ -2,8 +2,6 @@ syntax = "proto3";
 
 package paw.v1.common.v1;
 
-import "paw/v1/common/v1/notarization.proto";
-
 option go_package = "github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1";
 
 enum ActivityType {
@@ -49,13 +47,4 @@ enum Outcome {
   OUTCOME_REJECTED = 5;
   // Validation failed; see Ruling.validation_failures.
   OUTCOME_ERROR = 6;
-}
-
-message Vote {
-  string id = 1;
-  string user_id = 2;
-  VoteSelection selection = 3;
-  // The stamped body that is the vote, passed as is to PolicyEngine.EvaluateActivity.votes.
-  StampedBody evidence = 4;
-  int64 created_at_ms = 5;
 }

@@ -17,14 +17,14 @@ INSERT INTO activities (
     id,
     tower_id,
     status,
-    action,
-    resource,
+    type,
     fingerprint,
     params,
     result,
     failure,
-    notarization,
-    submitted_at
+    issueed_at,
+    created_at,
+    updated_at
 ) VALUES (
     $1,
     $2,
@@ -41,17 +41,17 @@ INSERT INTO activities (
 `
 
 type CreateActivityParams struct {
-	ActivityID   uuid.UUID
-	TowerID      uuid.UUID
-	Status       string
-	Action       string
-	Resource     string
-	Fingerprint  string
-	Params       []byte
-	Result       []byte
-	Failure      []byte
-	Notarization []byte
-	SubmittedAt  time.Time
+	ActivityID  uuid.UUID
+	TowerID     uuid.UUID
+	Status      string
+	Type        string
+	Fingerprint string
+	Params      []byte
+	Result      []byte
+	Failure     []byte
+	IssueedAt   time.Time
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
 }
 
 func (q *Queries) CreateActivity(ctx context.Context, arg CreateActivityParams) error {
@@ -59,20 +59,20 @@ func (q *Queries) CreateActivity(ctx context.Context, arg CreateActivityParams) 
 		arg.ActivityID,
 		arg.TowerID,
 		arg.Status,
-		arg.Action,
-		arg.Resource,
+		arg.Type,
 		arg.Fingerprint,
 		arg.Params,
 		arg.Result,
 		arg.Failure,
-		arg.Notarization,
-		arg.SubmittedAt,
+		arg.IssueedAt,
+		arg.CreatedAt,
+		arg.UpdatedAt,
 	)
 	return err
 }
 
 const getActivityByFingerprint = `-- name: GetActivityByFingerprint :one
-SELECT id, tower_id, status, action, resource, fingerprint, params, result, failure, notarization, submitted_at, created_at, updated_at
+SELECT id, tower_id, status, type, fingerprint, params, result, failure, issueed_at, created_at, updated_at
 FROM activities
 WHERE fingerprint = $1
 LIMIT 1
@@ -85,14 +85,12 @@ func (q *Queries) GetActivityByFingerprint(ctx context.Context, activityFingerpr
 		&i.ID,
 		&i.TowerID,
 		&i.Status,
-		&i.Action,
-		&i.Resource,
+		&i.Type,
 		&i.Fingerprint,
 		&i.Params,
 		&i.Result,
 		&i.Failure,
-		&i.Notarization,
-		&i.SubmittedAt,
+		&i.IssueedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
@@ -100,7 +98,7 @@ func (q *Queries) GetActivityByFingerprint(ctx context.Context, activityFingerpr
 }
 
 const getActivityByID = `-- name: GetActivityByID :one
-SELECT id, tower_id, status, action, resource, fingerprint, params, result, failure, notarization, submitted_at, created_at, updated_at
+SELECT id, tower_id, status, type, fingerprint, params, result, failure, issueed_at, created_at, updated_at
 FROM activities
 WHERE id = $1
   AND tower_id = $2
@@ -119,14 +117,12 @@ func (q *Queries) GetActivityByID(ctx context.Context, arg GetActivityByIDParams
 		&i.ID,
 		&i.TowerID,
 		&i.Status,
-		&i.Action,
-		&i.Resource,
+		&i.Type,
 		&i.Fingerprint,
 		&i.Params,
 		&i.Result,
 		&i.Failure,
-		&i.Notarization,
-		&i.SubmittedAt,
+		&i.IssueedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
@@ -134,7 +130,7 @@ func (q *Queries) GetActivityByID(ctx context.Context, arg GetActivityByIDParams
 }
 
 const getActivityByIDForUpdate = `-- name: GetActivityByIDForUpdate :one
-SELECT id, tower_id, status, action, resource, fingerprint, params, result, failure, notarization, submitted_at, created_at, updated_at
+SELECT id, tower_id, status, type, fingerprint, params, result, failure, issueed_at, created_at, updated_at
 FROM activities
 WHERE id = $1
   AND tower_id = $2
@@ -153,14 +149,12 @@ func (q *Queries) GetActivityByIDForUpdate(ctx context.Context, arg GetActivityB
 		&i.ID,
 		&i.TowerID,
 		&i.Status,
-		&i.Action,
-		&i.Resource,
+		&i.Type,
 		&i.Fingerprint,
 		&i.Params,
 		&i.Result,
 		&i.Failure,
-		&i.Notarization,
-		&i.SubmittedAt,
+		&i.IssueedAt,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
@@ -168,7 +162,7 @@ func (q *Queries) GetActivityByIDForUpdate(ctx context.Context, arg GetActivityB
 }
 
 const getActivityCursor = `-- name: GetActivityCursor :many
-SELECT id, tower_id, status, action, resource, fingerprint, params, result, failure, notarization, submitted_at, created_at, updated_at
+SELECT id, tower_id, status, type, fingerprint, params, result, failure, issueed_at, created_at, updated_at
 FROM activities
 WHERE tower_id = $1
   AND id > $2
@@ -195,14 +189,12 @@ func (q *Queries) GetActivityCursor(ctx context.Context, arg GetActivityCursorPa
 			&i.ID,
 			&i.TowerID,
 			&i.Status,
-			&i.Action,
-			&i.Resource,
+			&i.Type,
 			&i.Fingerprint,
 			&i.Params,
 			&i.Result,
 			&i.Failure,
-			&i.Notarization,
-			&i.SubmittedAt,
+			&i.IssueedAt,
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
@@ -221,17 +213,16 @@ UPDATE activities
 SET status = $1,
     result = $2,
     failure = $3,
-    notarization = $4,
-    updated_at = NOW()
+    updated_at = $4
 WHERE id = $5
 `
 
 type UpdateActivityOutcomeParams struct {
-	Status       string
-	Result       []byte
-	Failure      []byte
-	Notarization []byte
-	ActivityID   uuid.UUID
+	Status     string
+	Result     []byte
+	Failure    []byte
+	UpdatedAt  time.Time
+	ActivityID uuid.UUID
 }
 
 func (q *Queries) UpdateActivityOutcome(ctx context.Context, arg UpdateActivityOutcomeParams) error {
@@ -239,7 +230,7 @@ func (q *Queries) UpdateActivityOutcome(ctx context.Context, arg UpdateActivityO
 		arg.Status,
 		arg.Result,
 		arg.Failure,
-		arg.Notarization,
+		arg.UpdatedAt,
 		arg.ActivityID,
 	)
 	return err

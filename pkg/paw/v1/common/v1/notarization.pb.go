@@ -22,6 +22,55 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type StampScheme int32
+
+const (
+	StampScheme_STAMP_SCHEME_UNSPECIFIED StampScheme = 0
+	StampScheme_STAMP_SCHEME_API_KEY     StampScheme = 1
+	StampScheme_STAMP_SCHEME_WEB_AUTHN   StampScheme = 2
+)
+
+// Enum value maps for StampScheme.
+var (
+	StampScheme_name = map[int32]string{
+		0: "STAMP_SCHEME_UNSPECIFIED",
+		1: "STAMP_SCHEME_API_KEY",
+		2: "STAMP_SCHEME_WEB_AUTHN",
+	}
+	StampScheme_value = map[string]int32{
+		"STAMP_SCHEME_UNSPECIFIED": 0,
+		"STAMP_SCHEME_API_KEY":     1,
+		"STAMP_SCHEME_WEB_AUTHN":   2,
+	}
+)
+
+func (x StampScheme) Enum() *StampScheme {
+	p := new(StampScheme)
+	*p = x
+	return p
+}
+
+func (x StampScheme) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (StampScheme) Descriptor() protoreflect.EnumDescriptor {
+	return file_paw_v1_common_v1_notarization_proto_enumTypes[0].Descriptor()
+}
+
+func (StampScheme) Type() protoreflect.EnumType {
+	return &file_paw_v1_common_v1_notarization_proto_enumTypes[0]
+}
+
+func (x StampScheme) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use StampScheme.Descriptor instead.
+func (StampScheme) EnumDescriptor() ([]byte, []int) {
+	return file_paw_v1_common_v1_notarization_proto_rawDescGZIP(), []int{0}
+}
+
 // X-Stamp header: API key signature over the exact request body bytes.
 type ApiKeyStamp struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -289,11 +338,11 @@ var File_paw_v1_common_v1_notarization_proto protoreflect.FileDescriptor
 
 const file_paw_v1_common_v1_notarization_proto_rawDesc = "" +
 	"\n" +
-	"#paw/v1/common/v1/notarization.proto\x12\x10paw.v1.common.v1\x1a\x1bbuf/validate/validate.proto\"l\n" +
+	"#paw/v1/common/v1/notarization.proto\x12\x10paw.v1.common.v1\x1a\x1bbuf/validate/validate.proto\"^\n" +
 	"\vApiKeyStamp\x12'\n" +
 	"\n" +
 	"public_key\x18\x01 \x01(\fB\b\xbaH\x05z\x03h\xa0\x0fR\tpublicKey\x12&\n" +
-	"\tsignature\x18\x02 \x01(\fB\b\xbaH\x05z\x03h\xed\x19R\tsignatureJ\x04\b\x03\x10\x04R\x06scheme\"\xd0\x01\n" +
+	"\tsignature\x18\x02 \x01(\fB\b\xbaH\x05z\x03h\xed\x19R\tsignature\"\xd0\x01\n" +
 	"\rWebAuthnStamp\x12,\n" +
 	"\rcredential_id\x18\x01 \x01(\fB\a\xbaH\x04z\x02\x10\x01R\fcredentialId\x126\n" +
 	"\x12authenticator_data\x18\x02 \x01(\fB\a\xbaH\x04z\x02\x10%R\x11authenticatorData\x121\n" +
@@ -305,7 +354,11 @@ const file_paw_v1_common_v1_notarization_proto_rawDesc = "" +
 	"\x04kind\x12\x05\xbaH\x02\b\x01\"a\n" +
 	"\vStampedBody\x12\x1b\n" +
 	"\x04body\x18\x01 \x01(\fB\a\xbaH\x04z\x02\x10\x01R\x04body\x125\n" +
-	"\x05stamp\x18\x02 \x01(\v2\x17.paw.v1.common.v1.StampB\x06\xbaH\x03\xc8\x01\x01R\x05stampB9Z7github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1b\x06proto3"
+	"\x05stamp\x18\x02 \x01(\v2\x17.paw.v1.common.v1.StampB\x06\xbaH\x03\xc8\x01\x01R\x05stamp*a\n" +
+	"\vStampScheme\x12\x1c\n" +
+	"\x18STAMP_SCHEME_UNSPECIFIED\x10\x00\x12\x18\n" +
+	"\x14STAMP_SCHEME_API_KEY\x10\x01\x12\x1a\n" +
+	"\x16STAMP_SCHEME_WEB_AUTHN\x10\x02B9Z7github.com/LiquidCats/paw/pkg/paw/v1/common/v1;commonv1b\x06proto3"
 
 var (
 	file_paw_v1_common_v1_notarization_proto_rawDescOnce sync.Once
@@ -319,17 +372,19 @@ func file_paw_v1_common_v1_notarization_proto_rawDescGZIP() []byte {
 	return file_paw_v1_common_v1_notarization_proto_rawDescData
 }
 
+var file_paw_v1_common_v1_notarization_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_paw_v1_common_v1_notarization_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_paw_v1_common_v1_notarization_proto_goTypes = []any{
-	(*ApiKeyStamp)(nil),   // 0: paw.v1.common.v1.ApiKeyStamp
-	(*WebAuthnStamp)(nil), // 1: paw.v1.common.v1.WebAuthnStamp
-	(*Stamp)(nil),         // 2: paw.v1.common.v1.Stamp
-	(*StampedBody)(nil),   // 3: paw.v1.common.v1.StampedBody
+	(StampScheme)(0),      // 0: paw.v1.common.v1.StampScheme
+	(*ApiKeyStamp)(nil),   // 1: paw.v1.common.v1.ApiKeyStamp
+	(*WebAuthnStamp)(nil), // 2: paw.v1.common.v1.WebAuthnStamp
+	(*Stamp)(nil),         // 3: paw.v1.common.v1.Stamp
+	(*StampedBody)(nil),   // 4: paw.v1.common.v1.StampedBody
 }
 var file_paw_v1_common_v1_notarization_proto_depIdxs = []int32{
-	0, // 0: paw.v1.common.v1.Stamp.api_key:type_name -> paw.v1.common.v1.ApiKeyStamp
-	1, // 1: paw.v1.common.v1.Stamp.webauthn:type_name -> paw.v1.common.v1.WebAuthnStamp
-	2, // 2: paw.v1.common.v1.StampedBody.stamp:type_name -> paw.v1.common.v1.Stamp
+	1, // 0: paw.v1.common.v1.Stamp.api_key:type_name -> paw.v1.common.v1.ApiKeyStamp
+	2, // 1: paw.v1.common.v1.Stamp.webauthn:type_name -> paw.v1.common.v1.WebAuthnStamp
+	3, // 2: paw.v1.common.v1.StampedBody.stamp:type_name -> paw.v1.common.v1.Stamp
 	3, // [3:3] is the sub-list for method output_type
 	3, // [3:3] is the sub-list for method input_type
 	3, // [3:3] is the sub-list for extension type_name
@@ -351,13 +406,14 @@ func file_paw_v1_common_v1_notarization_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_paw_v1_common_v1_notarization_proto_rawDesc), len(file_paw_v1_common_v1_notarization_proto_rawDesc)),
-			NumEnums:      0,
+			NumEnums:      1,
 			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_paw_v1_common_v1_notarization_proto_goTypes,
 		DependencyIndexes: file_paw_v1_common_v1_notarization_proto_depIdxs,
+		EnumInfos:         file_paw_v1_common_v1_notarization_proto_enumTypes,
 		MessageInfos:      file_paw_v1_common_v1_notarization_proto_msgTypes,
 	}.Build()
 	File_paw_v1_common_v1_notarization_proto = out.File

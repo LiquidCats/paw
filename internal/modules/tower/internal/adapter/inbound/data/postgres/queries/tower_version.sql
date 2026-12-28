@@ -1,32 +1,29 @@
 -- name: CreateTowerVersion :exec
 INSERT INTO tower_versions (
-    tower_id,
+    id,
     version,
     digest,
     previous_digest,
     activity_id,
     data,
-    stamp
+    notarization_payload,
+    notarization_quorum_public_key,
+    notarization_signature
 ) VALUES (
-    @tower_id,
+    @id,
     @version,
     @digest,
     @previous_digest,
     @activity_id,
     @data,
-    @stamp
+    @notarization_payload,
+    @notarization_quorum_public_key,
+    @notarization_signature
 );
 
 -- name: GetTowerVersion :one
 SELECT *
 FROM tower_versions
-WHERE tower_id = @tower_id
+WHERE id = @id
   AND version = @version
-LIMIT 1;
-
--- name: GetCurrentTowerVersion :one
-SELECT tv.*
-FROM tower_versions tv
-JOIN towers t ON t.id = tv.tower_id AND t.version = tv.version
-WHERE tv.tower_id = @tower_id
 LIMIT 1;

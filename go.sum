@@ -10,8 +10,8 @@ github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c h1:udKWzYgxTojEK
 github.com/Azure/go-ansiterm v0.0.0-20250102033503-faa5f7b0171c/go.mod h1:xomTg63KZ2rFqZQzSB4Vz2SUXa1BpHTVz9L5PTmPC4E=
 github.com/LiquidCats/libraries/cfg v1.0.1 h1:iIBy4Lgtt0OjukyDNwCdgA1BwCtCnbRCM9Wy92bct5Y=
 github.com/LiquidCats/libraries/cfg v1.0.1/go.mod h1:s6IbFpTnHvTe2tuqdHe1iiyO6ZRf5y12eDkYrVuBW4k=
-github.com/LiquidCats/libraries/db v1.0.2 h1:RPqYMNUF9xguF6stjMtUZT8j/zhJJyAKg1wWfAOZJqo=
-github.com/LiquidCats/libraries/db v1.0.2/go.mod h1:JUc8GzVetEUeBtKOB5eOotnDUfzrvxkNPGj9fK1JQog=
+github.com/LiquidCats/libraries/db/v3 v3.2.0 h1:WZiItfjr/bn054/lVmowPy9G7iHfNVhKdHPHGAJCFCs=
+github.com/LiquidCats/libraries/db/v3 v3.2.0/go.mod h1:cJCQPxusBfLVAmPmwcqD7GTgrFtUJXSVF5reI3FwEws=
 github.com/LiquidCats/libraries/graceful v1.0.4 h1:MvSJFRycKuGwqJQBH/oXF0HMKtuQI1MS1aAvcnWm464=
 github.com/LiquidCats/libraries/graceful v1.0.4/go.mod h1:FjVjwhy1lDwiMZ6f6q06i/gb0sy9Qdz59sGbyilmGrE=
 github.com/Microsoft/go-winio v0.6.2 h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=

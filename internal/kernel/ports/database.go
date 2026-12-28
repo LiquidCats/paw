@@ -3,9 +3,9 @@ package ports
 import (
 	"context"
 
-	"github.com/jackc/pgx/v5"
+	"github.com/LiquidCats/libraries/db/v3/postgres"
 )
 
-type TxBiginner[Tx pgx.Tx] interface {
-	BeginTx(ctx context.Context, opts ...pgx.TxOptions) (Tx, error)
+type Transactioner[Q any] interface {
+	Transactional(ctx context.Context, f func(context.Context, Q) error, opts ...postgres.TxOption) error
 }

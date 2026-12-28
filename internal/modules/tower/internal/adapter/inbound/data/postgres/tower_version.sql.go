@@ -13,13 +13,15 @@ import (
 
 const createTowerVersion = `-- name: CreateTowerVersion :exec
 INSERT INTO tower_versions (
-    tower_id,
+    id,
     version,
     digest,
     previous_digest,
     activity_id,
     data,
-    stamp
+    notarization_payload,
+    notarization_quorum_public_key,
+    notarization_signature
 ) VALUES (
     $1,
     $2,
@@ -27,81 +29,65 @@ INSERT INTO tower_versions (
     $4,
     $5,
     $6,
-    $7
+    $7,
+    $8,
+    $9
 )
 `
 
 type CreateTowerVersionParams struct {
-	TowerID        uuid.UUID
-	Version        uint64
-	Digest         []byte
-	PreviousDigest []byte
-	ActivityID     uuid.UUID
-	Data           []byte
-	Stamp          []byte
+	ID                          uuid.UUID
+	Version                     uint64
+	Digest                      []byte
+	PreviousDigest              []byte
+	ActivityID                  uuid.UUID
+	Data                        []byte
+	NotarizationPayload         []byte
+	NotarizationQuorumPublicKey []byte
+	NotarizationSignature       []byte
 }
 
 func (q *Queries) CreateTowerVersion(ctx context.Context, arg CreateTowerVersionParams) error {
 	_, err := q.db.Exec(ctx, createTowerVersion,
-		arg.TowerID,
+		arg.ID,
 		arg.Version,
 		arg.Digest,
 		arg.PreviousDigest,
 		arg.ActivityID,
 		arg.Data,
-		arg.Stamp,
+		arg.NotarizationPayload,
+		arg.NotarizationQuorumPublicKey,
+		arg.NotarizationSignature,
 	)
 	return err
 }
 
-const getCurrentTowerVersion = `-- name: GetCurrentTowerVersion :one
-SELECT tv.tower_id, tv.version, tv.digest, tv.previous_digest, tv.activity_id, tv.data, tv.stamp, tv.created_at
-FROM tower_versions tv
-JOIN towers t ON t.id = tv.tower_id AND t.version = tv.version
-WHERE tv.tower_id = $1
-LIMIT 1
-`
-
-func (q *Queries) GetCurrentTowerVersion(ctx context.Context, towerID uuid.UUID) (TowerVersion, error) {
-	row := q.db.QueryRow(ctx, getCurrentTowerVersion, towerID)
-	var i TowerVersion
-	err := row.Scan(
-		&i.TowerID,
-		&i.Version,
-		&i.Digest,
-		&i.PreviousDigest,
-		&i.ActivityID,
-		&i.Data,
-		&i.Stamp,
-		&i.CreatedAt,
-	)
-	return i, err
-}
-
 const getTowerVersion = `-- name: GetTowerVersion :one
-SELECT tower_id, version, digest, previous_digest, activity_id, data, stamp, created_at
+SELECT id, version, digest, previous_digest, activity_id, data, notarization_payload, notarization_quorum_public_key, notarization_signature, created_at
 FROM tower_versions
-WHERE tower_id = $1
+WHERE id = $1
   AND version = $2
 LIMIT 1
 `
 
 type GetTowerVersionParams struct {
-	TowerID uuid.UUID
+	ID      uuid.UUID
 	Version uint64
 }
 
 func (q *Queries) GetTowerVersion(ctx context.Context, arg GetTowerVersionParams) (TowerVersion, error) {
-	row := q.db.QueryRow(ctx, getTowerVersion, arg.TowerID, arg.Version)
+	row := q.db.QueryRow(ctx, getTowerVersion, arg.ID, arg.Version)
 	var i TowerVersion
 	err := row.Scan(
-		&i.TowerID,
+		&i.ID,
 		&i.Version,
 		&i.Digest,
 		&i.PreviousDigest,
 		&i.ActivityID,
 		&i.Data,
-		&i.Stamp,
+		&i.NotarizationPayload,
+		&i.NotarizationQuorumPublicKey,
+		&i.NotarizationSignature,
 		&i.CreatedAt,
 	)
 	return i, err

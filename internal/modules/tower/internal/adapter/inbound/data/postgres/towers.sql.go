@@ -13,31 +13,21 @@ import (
 
 const advanceTowerVersion = `-- name: AdvanceTowerVersion :execrows
 UPDATE towers
-SET version = $1,
-    name = $2,
-    admin_quorum = $3,
+SET name = $1,
+    admin_quorum = $2,
     updated_at = NOW()
-WHERE id = $4
-  AND version = $5
+WHERE id = $3
 `
 
 type AdvanceTowerVersionParams struct {
-	NextVersion     uint64
-	Name            string
-	AdminQuorum     uint32
-	TowerID         uuid.UUID
-	ExpectedVersion uint64
+	Name        string
+	AdminQuorum uint32
+	TowerID     uuid.UUID
 }
 
 // Compare-and-swap on version; 0 rows means a concurrent activity won.
 func (q *Queries) AdvanceTowerVersion(ctx context.Context, arg AdvanceTowerVersionParams) (int64, error) {
-	result, err := q.db.Exec(ctx, advanceTowerVersion,
-		arg.NextVersion,
-		arg.Name,
-		arg.AdminQuorum,
-		arg.TowerID,
-		arg.ExpectedVersion,
-	)
+	result, err := q.db.Exec(ctx, advanceTowerVersion, arg.Name, arg.AdminQuorum, arg.TowerID)
 	if err != nil {
 		return 0, err
 	}
@@ -48,13 +38,11 @@ const createTower = `-- name: CreateTower :exec
 INSERT INTO towers (
     id,
     name,
-    admin_quorum,
-    version
+    admin_quorum
 ) VALUES (
     $1,
     $2,
-    $3,
-    $4
+    $3
 )
 `
 
@@ -62,21 +50,15 @@ type CreateTowerParams struct {
 	TowerID     uuid.UUID
 	Name        string
 	AdminQuorum uint32
-	Version     uint64
 }
 
 func (q *Queries) CreateTower(ctx context.Context, arg CreateTowerParams) error {
-	_, err := q.db.Exec(ctx, createTower,
-		arg.TowerID,
-		arg.Name,
-		arg.AdminQuorum,
-		arg.Version,
-	)
+	_, err := q.db.Exec(ctx, createTower, arg.TowerID, arg.Name, arg.AdminQuorum)
 	return err
 }
 
 const getTowerForUpdate = `-- name: GetTowerForUpdate :one
-SELECT id, name, admin_quorum, version, created_at, updated_at
+SELECT id, name, admin_quorum, created_at, updated_at
 FROM towers
 WHERE id = $1
 LIMIT 1 FOR UPDATE
@@ -90,7 +72,6 @@ func (q *Queries) GetTowerForUpdate(ctx context.Context, towerID uuid.UUID) (Tow
 		&i.ID,
 		&i.Name,
 		&i.AdminQuorum,
-		&i.Version,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)

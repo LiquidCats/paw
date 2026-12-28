@@ -31,26 +31,26 @@ INSERT INTO activities (
     id,
     tower_id,
     status,
-    action,
-    resource,
+    type,
     fingerprint,
     params,
     result,
     failure,
-    notarization,
-    submitted_at
+    issueed_at,
+    created_at,
+    updated_at
 ) VALUES (
     @activity_id,
     @tower_id,
     @status,
-    @action,
-    @resource,
+    @type,
     @fingerprint,
     @params,
     @result,
     @failure,
-    @notarization,
-    @submitted_at
+    @issueed_at,
+    @created_at,
+    @updated_at
 );
 
 -- name: UpdateActivityOutcome :exec
@@ -58,6 +58,5 @@ UPDATE activities
 SET status = @status,
     result = @result,
     failure = @failure,
-    notarization = @notarization,
-    updated_at = NOW()
+    updated_at = @updated_at
 WHERE id = @activity_id;

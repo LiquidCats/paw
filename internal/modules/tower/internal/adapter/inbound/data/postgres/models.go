@@ -11,39 +11,38 @@ import (
 )
 
 type Activity struct {
-	ID           uuid.UUID
-	TowerID      uuid.UUID
-	Status       string
-	Action       string
-	Resource     string
-	Fingerprint  string
-	Params       []byte
-	Result       []byte
-	Failure      []byte
-	Notarization []byte
-	SubmittedAt  time.Time
-	CreatedAt    time.Time
-	UpdatedAt    time.Time
+	ID          uuid.UUID
+	TowerID     uuid.UUID
+	Status      string
+	Type        string
+	Fingerprint string
+	Params      []byte
+	Result      []byte
+	Failure     []byte
+	IssueedAt   time.Time
+	CreatedAt   time.Time
+	UpdatedAt   time.Time
 }
 
 type Tower struct {
 	ID          uuid.UUID
 	Name        string
 	AdminQuorum uint32
-	Version     uint64
 	CreatedAt   time.Time
 	UpdatedAt   time.Time
 }
 
 type TowerVersion struct {
-	TowerID        uuid.UUID
-	Version        uint64
-	Digest         []byte
-	PreviousDigest []byte
-	ActivityID     uuid.UUID
-	Data           []byte
-	Stamp          []byte
-	CreatedAt      time.Time
+	ID                          uuid.UUID
+	Version                     uint64
+	Digest                      []byte
+	PreviousDigest              []byte
+	ActivityID                  uuid.UUID
+	Data                        []byte
+	NotarizationPayload         []byte
+	NotarizationQuorumPublicKey []byte
+	NotarizationSignature       []byte
+	CreatedAt                   time.Time
 }
 
 type Vote struct {

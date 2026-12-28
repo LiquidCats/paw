@@ -3,11 +3,13 @@ package bootstrap
 import (
 	"context"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials/insecure"
 
 	"github.com/LiquidCats/libraries/cfg"
+	db "github.com/LiquidCats/libraries/db/v3/postgres"
 	"github.com/LiquidCats/libraries/graceful"
 	"github.com/LiquidCats/paw/internal/kernel/ports"
 	"github.com/LiquidCats/paw/internal/modules/tower/internal/adapter/inbound/data/postgres"
@@ -45,15 +47,23 @@ func Bootstrap(ctx context.Context, logger ports.Logger, pool *pgxpool.Pool) {
 	defer notaryConn.Close()
 
 	queries := postgres.New(pool)
+	txManager := db.NewSqlcTxManager[postgres.Querier](pool, func(tx pgx.Tx) postgres.Querier {
+		return queries.WithTx(tx)
+	})
+
+	clock := clock.NewClock()
+	fingerprinter := fingerprint.NewSHA512()
+	policer := pawv1.NewPolicerServiceClient(policerConn)
+	notary := pawv1.NewNotaryServiceClient(notaryConn)
 
 	createTower := usecase.NewCreateTower(
+		ModuleName,
 		logger,
-		clock.NewClock(),
-		fingerprint.NewSHA512(),
-		pool,
-		queries,
-		pawv1.NewPolicerServiceClient(policerConn),
-		pawv1.NewNotaryServiceClient(notaryConn),
+		clock,
+		fingerprinter,
+		txManager,
+		policer,
+		notary,
 	)
 
 	towerServer := server.New(logger, createTower)
